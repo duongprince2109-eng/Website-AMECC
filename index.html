@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMECC – Website mẫu (bản chạy thử)</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="img/logo.png">
+<meta name="description" content="Bản chạy thử giao diện website AMECC: gia công chế tạo, xây dựng lắp đặt, sửa chữa bảo dưỡng.">
+<link rel="preload" as="font" type="font/woff2" href="fonts/inter-tight-vietnamese-500-normal.woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<script>document.documentElement.className+=' js'</script>
+<style>
+:root{--night:#040813;--navy:#07122B;--deep:#0A1D4D;--blue:#194898;--glow:#3F8CFF;--sky:#8FBEFF;--cyan:#5FE3FF;--red:#EB2128;--ink:#0B1530;--muted:#56627C;--paper:#F2F4F9;--line:#DBE1EC;--dl:rgba(150,185,255,.16);--dm:#93A1BF;--pad:clamp(20px,4vw,64px);--sans:'Inter Tight','Be Vietnam Pro','Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--ez:cubic-bezier(.16,1,.3,1);--yr:clamp(84px,10.5vw,168px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--night);overflow-x:clip}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{font-family:var(--sans);color:#fff;background:var(--night);overflow-x:clip;-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.6;font-weight:400}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+/* chữ */
+.mono{font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase}
+.h1{font-weight:500;letter-spacing:-.045em;line-height:1.06;font-size:clamp(50px,8.6vw,150px)}
+.h2{font-weight:500;letter-spacing:-.035em;line-height:1.12;font-size:clamp(36px,5.1vw,80px)}
+.h3{font-weight:600;letter-spacing:-.02em;line-height:1.22;font-size:clamp(21px,1.9vw,27px)}
+.h2 em,.h1 em,.big em{font-style:normal;color:var(--dm)}
+.lt .h2 em,.lt .big em{color:#8792AB}
+.ln{display:block;overflow:hidden;padding:.2em .08em .22em 0;margin:-.2em 0 -.22em}
+.ln>b,.ln>span{display:block;font-weight:inherit}
+.dk .h2 .ln>b,.hero .h1 .ln>b{background:linear-gradient(100deg,#FFFFFF 0%,#DCE9FF 46%,#7FB2FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dk .h2 em,.hero em{-webkit-text-fill-color:var(--dm)}
+.tag{display:flex;align-items:center;gap:12px;color:var(--sky);margin-bottom:22px}
+.tag::before{content:"";flex:none;width:28px;height:1px;background:linear-gradient(90deg,var(--glow),var(--cyan));box-shadow:0 0 10px var(--glow)}
+.lt .tag{color:var(--blue)}
+.big{font-weight:500;letter-spacing:-.03em;line-height:1.22;font-size:clamp(26px,3.3vw,52px)}
+
+/* hiện dần khi vào khung nhìn */
+.js .rvl .ln>b{transform:translateY(118%);transition:transform 1.3s var(--ez)}
+.js .rvl .ln:nth-child(2)>b{transition-delay:.12s}
+.js .rvl .ln:nth-child(3)>b{transition-delay:.24s}
+.js .rvl.is-in .ln>b{transform:none}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s ease,transform 1.3s var(--ez)}
+.js .rv.is-in{opacity:1;transform:none}
+.frame{overflow:hidden}
+.frame img{width:100%;height:100%;object-fit:cover}
+.js .frame.fx{clip-path:inset(0 0 100% 0);transition:clip-path 1.5s var(--ez)}
+.js .frame.fx img{transform:scale(1.18);transition:transform 2.4s var(--ez)}
+.js .frame.fx.is-in{clip-path:inset(0 0 0 0)}
+.js .frame.fx.is-in img{transform:none}
+
+.bar{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:70;background:linear-gradient(90deg,var(--blue),var(--glow),var(--cyan));box-shadow:0 0 12px var(--glow)}
+
+/* menu trên */
+.nav{position:fixed;left:0;right:0;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px var(--pad)}
+.plate-logo{background:#fff;border-radius:12px;padding:7px 13px;box-shadow:0 0 0 1px rgba(120,170,255,.3),0 10px 40px -12px rgba(63,140,255,.7);flex:none}
+.plate-logo img{height:38px;width:auto}
+.pill{display:flex;align-items:center;gap:2px;padding:5px;border-radius:14px;background:rgba(10,22,54,.62);border:1px solid rgba(140,180,255,.2);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 0 34px -10px rgba(63,140,255,.5),inset 0 1px 0 rgba(255,255,255,.1);transition:background .6s ease,border-color .6s ease,box-shadow .6s ease}
+.pill a,.pill button{font-size:15px;font-weight:500;color:#DDE7FB;padding:9px 13px;border-radius:10px;border:0;background:none;cursor:pointer;white-space:nowrap;transition:background .35s ease,color .35s ease}
+.pill a:hover,.pill button:hover,.pill a.cur{background:rgba(120,170,255,.18);color:#fff}
+.pill .ask{display:flex;align-items:center;gap:9px;margin-left:4px;background:rgba(255,255,255,.07);border:1px solid rgba(140,180,255,.3);color:#C9D8F5;padding:8px 9px 8px 12px}
+.pill .ask kbd{font-family:var(--mono);font-size:11.5px;font-weight:500;padding:3px 6px;border-radius:6px;background:rgba(120,170,255,.2);color:#fff}
+.pill .mm{display:flex;align-items:center;gap:8px}
+.nav.on-light .pill{background:rgba(255,255,255,.86);border-color:rgba(25,72,152,.16);box-shadow:0 14px 40px -20px rgba(25,72,152,.55)}
+.nav.on-light .pill a,.nav.on-light .pill .mm{color:var(--ink)}
+.nav.on-light .pill a:hover,.nav.on-light .pill a.cur,.nav.on-light .pill .mm:hover{background:rgba(25,72,152,.09);color:var(--blue)}
+.nav.on-light .pill .ask{background:rgba(25,72,152,.06);border-color:rgba(25,72,152,.22);color:#3A4A6B}
+.nav.on-light .pill .ask kbd{background:rgba(25,72,152,.12);color:var(--blue)}
+.nav-r{display:flex;align-items:center;gap:10px}
+.ibtn{display:none;width:46px;height:46px;border-radius:13px;border:1px solid rgba(140,180,255,.35);background:rgba(10,22,54,.66);color:#fff;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav.on-light .ibtn{background:rgba(255,255,255,.9);color:var(--blue);border-color:rgba(25,72,152,.22)}
+
+.snd{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:13px;border:1px solid rgba(140,180,255,.35);background:rgba(10,22,54,.66);color:#DDE7FB;font-size:14.5px;font-weight:500;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .5s ease,border-color .5s ease,color .5s ease,box-shadow .6s ease;animation:sndp 3.2s ease-in-out 3s 4}
+@keyframes sndp{50%{box-shadow:0 0 0 6px rgba(63,140,255,.22),0 0 26px rgba(63,140,255,.6)}}
+.snd .eq{display:flex;align-items:flex-end;gap:3px;height:16px}
+.snd .eq i{width:3px;height:4px;border-radius:2px;background:currentColor;opacity:.75}
+.snd.on{color:#fff;border-color:rgba(95,227,255,.7);box-shadow:0 0 22px -4px rgba(95,227,255,.7)}
+.snd.on .eq i{background:var(--cyan);opacity:1;animation:eq 1.1s ease-in-out infinite alternate}
+.snd.on .eq i:nth-child(2){animation-duration:.8s;animation-delay:-.3s}
+.snd.on .eq i:nth-child(3){animation-duration:1.4s;animation-delay:-.6s}
+.snd.on .eq i:nth-child(4){animation-duration:.95s;animation-delay:-.2s}
+@keyframes eq{from{height:3px}to{height:16px}}
+.nav.on-light .snd{background:rgba(255,255,255,.9);color:var(--blue);border-color:rgba(25,72,152,.22)}
+.nav.on-light .snd.on{border-color:var(--glow)}
+.nav.on-light .snd.on .eq i{background:var(--glow)}
+
+/* From Uiverse.io by Spacious74 - https://uiverse.io/Spacious74/helpless-tiger-55
+   MIT License, Copyright (c) Spacious74 (VishalS) */
+.uvr{cursor:pointer;font-size:1.4rem;border-radius:16px;border:none;padding:2px;background:radial-gradient(circle 80px at 80% -10%,#ffffff,#181b1b);position:relative}
+.uvr::after{content:"";position:absolute;width:65%;height:60%;border-radius:120px;top:0;right:0;box-shadow:0 0 20px #ffffff38;z-index:-1}
+.uvr-blob1{position:absolute;width:70px;height:100%;border-radius:16px;bottom:0;left:0;background:radial-gradient(circle 60px at 0% 100%,#3fe9ff,#0000ff80,transparent);box-shadow:-10px 10px 30px #0051ff2d}
+.uvr-inner{white-space:nowrap;padding:14px 25px;border-radius:14px;color:#fff;z-index:3;position:relative;background:radial-gradient(circle 80px at 80% -50%,#777777,#0f1111)}
+.uvr-inner::before{content:"";width:100%;height:100%;left:0;top:0;border-radius:14px;background:radial-gradient(circle 60px at 0% 100%,#00e1ff1a,#0000ff11,transparent);position:absolute}
+
+/* From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/pink-cheetah-68
+   MIT License, Copyright (c) vinodjangid07 (Vinod Jangid) */
+.uvg{width:140px;height:40px;border:none;border-radius:10px;background:linear-gradient(to right,#77530a,#ffd277,#77530a,#77530a,#ffd277,#77530a);background-size:250%;background-position:left;color:#ffd277;position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;transition-duration:1s;overflow:hidden}
+.uvg::before{position:absolute;content:"LIÊN HỆ";color:#ffd277;display:flex;align-items:center;justify-content:center;width:97%;height:90%;border-radius:8px;transition-duration:1s;background-color:rgba(0,0,0,.842);background-size:200%}
+.uvg:hover{background-position:right;transition-duration:1s}
+.uvg:hover::before{background-position:right;transition-duration:1s}
+.uvg:active{transform:scale(.95)}
+
+/* thanh chương */
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:6px}
+.rail button{display:flex;align-items:center;justify-content:flex-end;gap:10px;background:none;border:0;cursor:pointer;color:#AFC3EC;min-height:24px;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.rail span{opacity:0;transform:translateX(8px);transition:opacity .4s ease,transform .5s var(--ez);white-space:nowrap;padding:4px 8px;border-radius:7px;background:rgba(6,16,42,.78)}
+.rail i{width:18px;height:2px;border-radius:2px;background:currentColor;opacity:.45;transition:all .6s var(--ez)}
+.rail button:hover span,.rail button:focus-visible span{opacity:1;transform:none}
+.rail button.act i{width:30px;opacity:1;background:var(--glow);box-shadow:0 0 12px 2px var(--glow)}
+.rail.on-light button{color:var(--blue)}
+.rail.on-light span{background:rgba(255,255,255,.92)}
+
+/* thanh dưới cho điện thoại */
+.dock{display:none;position:fixed;left:10px;right:10px;bottom:10px;z-index:58;padding:6px;border-radius:20px;background:rgba(8,18,48,.86);border:1px solid rgba(140,180,255,.3);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 0 34px -8px rgba(63,140,255,.7);justify-content:space-between;align-items:center}
+.dock button{flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:#C6D6F5;font-size:11.5px;font-weight:500;border-radius:14px;cursor:pointer}
+.dock button.act{color:#fff;background:rgba(63,140,255,.2)}
+.dock button.cta{flex:1.25;color:#fff;background:linear-gradient(135deg,#1B4FB0,#2E7BFF);box-shadow:0 0 18px rgba(63,140,255,.8);font-size:12.5px;font-weight:600}
+
+/* các lớp xếp chồng */
+main{position:relative}
+.sheet{position:sticky;top:0;border-radius:28px 28px 0 0;overflow:clip;box-shadow:0 -1px 0 rgba(170,200,255,.22),0 -44px 90px -24px rgba(0,3,12,.6)}
+.sheet:first-child{border-radius:0;box-shadow:none}
+.sheet::after{content:"";position:absolute;inset:0;background:#02040b;opacity:var(--cv,0);pointer-events:none;z-index:40}
+.sheet.lt{background:var(--paper);color:var(--ink)}
+.sheet.lt.w{background:#FBFCFE}
+.sheet.dk{background:linear-gradient(180deg,#050B1C 0%,#07132E 62%,#0B2052 150%)}
+.sheet.dk,.sheet.tline,.sheet.foot{box-shadow:inset 0 1px 0 rgba(170,200,255,.3),0 -44px 90px -24px rgba(0,3,12,.6)}
+.sheet.dk::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px circle at 92% 0%,rgba(63,140,255,.22),transparent 62%),radial-gradient(700px circle at 0% 100%,rgba(95,227,255,.09),transparent 66%)}
+.sheet.lt::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px circle at 100% 0%,rgba(63,140,255,.1),transparent 64%)}
+.in{position:relative;padding:clamp(84px,9.5vw,150px) var(--pad) clamp(84px,9vw,140px)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:clamp(34px,4.4vw,64px)}
+.head>p{max-width:420px;color:var(--muted);font-size:17px}
+.dk .head>p{color:#B4C2E0}
+
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:12px 20px;border-radius:12px;font-weight:500;font-size:16px;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#164291,#2E7BFF);box-shadow:0 14px 34px -14px rgba(46,123,255,.95),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .6s var(--ez),box-shadow .6s ease}
+.btn::after{content:"→";font-family:var(--mono);transition:transform .6s var(--ez)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 20px 44px -14px rgba(46,123,255,1),0 0 26px rgba(63,140,255,.45)}
+.btn:hover::after{transform:translateX(4px)}
+.btn.ghost{background:rgba(255,255,255,.05);border:1px solid rgba(160,195,255,.35);box-shadow:none}
+.lt .btn.ghost{background:#fff;color:var(--blue);border:1px solid rgba(25,72,152,.25)}
+.spot{position:relative}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s ease;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(63,140,255,.2),transparent 62%);z-index:1}
+.spot:hover::before{opacity:1}
+
+/* mở đầu */
+.hero{height:480vh;background:var(--night)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fallback{position:absolute;inset:0;background:#040813 center/cover no-repeat;opacity:0;transition:opacity 1s ease}
+.no3d .fallback{opacity:1}
+.no3d #gl,.no3d .hud,.no3d .tagp{display:none}
+.rim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px circle at 88% -10%,rgba(63,140,255,.26),rgba(25,72,152,.08) 46%,transparent 70%),radial-gradient(620px circle at 0% 108%,rgba(95,227,255,.12),transparent 70%),linear-gradient(90deg,rgba(4,8,19,.72) 0%,rgba(4,8,19,0) 46%)}
+.hero-copy{position:absolute;left:var(--pad);bottom:11vh;width:min(46vw,760px);z-index:3}
+.hero-copy .lead{margin-top:26px;max-width:520px;font-size:18.5px;line-height:1.6;color:#C3D0EC}
+.hero-copy .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.js .hero .up{opacity:0;transform:translateY(22px);transition:opacity 1.2s ease .5s,transform 1.4s var(--ez) .5s}
+.js .hero.go .up{opacity:1;transform:none}
+.js .hero .h1 .ln>b{transform:translateY(118%);transition:transform 1.5s var(--ez) .15s}
+.js .hero .h1 .ln:nth-child(2)>b{transition-delay:.3s}
+.js .hero.go .h1 .ln>b{transform:none}
+.hud{position:absolute;right:calc(var(--pad) + 56px);bottom:11vh;z-index:3;text-align:right;color:var(--sky)}
+.hud b{display:block;font-family:var(--mono);font-weight:400;font-size:40px;letter-spacing:-.02em;color:#fff;line-height:1.1;margin:6px 0 10px}
+.hud .pb{width:220px;height:2px;background:rgba(150,185,255,.2);margin-left:auto;position:relative}
+.hud .pb i{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--glow),var(--cyan));box-shadow:0 0 10px var(--cyan)}
+.hud small{display:block;margin-top:10px;color:var(--dm)}
+.tagp{position:absolute;left:0;top:0;z-index:3;display:flex;align-items:center;gap:10px;color:#DCE8FF;opacity:0;white-space:nowrap;pointer-events:none;will-change:transform,opacity}
+.tagp::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px 3px rgba(95,227,255,.8)}
+.tagp::after{content:"";order:1;width:44px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.tagp span{order:2;padding:5px 9px;border:1px solid rgba(150,185,255,.3);border-radius:7px;background:rgba(5,12,32,.7)}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;color:var(--sky);white-space:nowrap;z-index:3}
+.hint i{width:1px;height:34px;background:linear-gradient(180deg,transparent,var(--cyan));position:relative;overflow:hidden}
+.hint i::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:#fff;animation:drip 2.4s ease-in-out infinite}
+@keyframes drip{to{top:110%}}
+.msg2{position:absolute;left:var(--pad);bottom:13vh;width:min(38vw,620px);z-index:3;visibility:hidden}
+.msg2 .h2{font-size:clamp(32px,3.9vw,62px)}
+.photo{position:absolute;left:46vw;right:var(--pad);top:15vh;bottom:13vh;z-index:2;border-radius:20px;overflow:hidden;clip-path:inset(50% 50% 50% 50% round 20px);box-shadow:0 0 0 1px rgba(150,185,255,.3)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 18px;background:linear-gradient(180deg,transparent,rgba(4,8,19,.8));color:#DCE8FF;display:flex;justify-content:space-between;gap:14px}
+
+/* năng lực */
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--dl);border-bottom:1px solid var(--dl)}
+.spec>div{padding:26px 24px 30px;border-left:1px solid var(--dl)}
+.spec>div:first-child{border-left:0;padding-left:0}
+.spec small{color:var(--dm);display:block}
+.spec b{display:block;margin:20px 0 12px;font-weight:500;font-size:clamp(34px,3.75vw,60px);letter-spacing:-.045em;line-height:1.05;white-space:nowrap;background:linear-gradient(100deg,#fff,#CFE2FF 55%,#7FB2FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.spec b u{text-decoration:none;font-size:.36em;letter-spacing:0;margin-left:.2em;-webkit-text-fill-color:var(--sky)}
+.spec p{font-size:15.5px;line-height:1.5;color:#B4C2E0;max-width:260px}
+.svcs{display:flex;gap:14px;height:540px;margin-top:clamp(40px,5vw,72px)}
+.svc{position:relative;flex:1 1 0;min-width:0;border-radius:18px;overflow:hidden;border:1px solid var(--dl);display:flex;flex-direction:column;justify-content:flex-end;padding:26px;isolation:isolate;transition:flex-grow 1.1s var(--ez),border-color .6s ease;cursor:pointer}
+.svc.act{flex-grow:1.9;border-color:rgba(150,190,255,.45)}
+.svc .frame{position:absolute;inset:0;z-index:-2}
+.svc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,8,19,.18),rgba(4,8,19,.5) 44%,rgba(4,8,19,.95));transition:opacity .8s ease}
+.svc .ix{position:absolute;left:26px;top:24px;color:#fff;padding:5px 9px;border-radius:7px;background:rgba(5,12,32,.6);border:1px solid rgba(150,185,255,.3)}
+.svc .arr{position:absolute;right:22px;top:22px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(190,215,255,.5);display:flex;align-items:center;justify-content:center;font-family:var(--mono);background:rgba(5,12,32,.5);transition:transform .7s var(--ez),background .5s ease}
+.svc.act .arr{background:var(--glow);transform:rotate(-45deg)}
+.svc p{margin-top:10px;width:min(430px,calc(100vw - 2*var(--pad) - 54px));font-size:16px;line-height:1.55;color:#D3DEF5;opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .9s var(--ez)}
+.svc.act p{opacity:1;transform:none;transition-delay:.25s}
+.vision{margin-top:clamp(56px,7vw,110px);padding-top:34px;border-top:1px solid var(--dl);display:grid;grid-template-columns:220px 1fr;gap:30px}
+.vision small{color:var(--sky)}
+.vision .big{max-width:1040px}
+
+/* giới thiệu */
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.about p{color:#2E3B58;font-size:18px;margin-bottom:14px}
+.facts{list-style:none;margin:26px 0 0;border-top:1px solid var(--line)}
+.facts li{display:grid;grid-template-columns:46px 1fr;gap:10px;padding:16px 0;border-bottom:1px solid var(--line);color:#24324F;font-size:16.5px}
+.facts li i{font-style:normal;color:var(--blue);padding-top:3px}
+.acc{border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 34px 80px -50px rgba(25,72,152,.7);overflow:hidden}
+.acc h3{padding:22px 24px 14px;color:var(--blue)}
+.acc button{width:100%;display:flex;align-items:center;gap:14px;text-align:left;border:0;background:none;padding:15px 24px;font-size:17.5px;font-weight:500;letter-spacing:-.01em;color:var(--ink);cursor:pointer;border-top:1px solid var(--line);min-height:56px;transition:color .4s ease,background .4s ease}
+.acc button:hover{background:#F5F8FD}
+.acc button i{font-style:normal;color:#7E93BD;width:28px}
+.acc button::after{content:"+";margin-left:auto;font-family:var(--mono);font-size:20px;color:var(--blue);transition:transform .6s var(--ez)}
+.acc button.open{color:var(--blue)}
+.acc button.open::after{transform:rotate(45deg)}
+.acc .pn{max-height:0;overflow:hidden;transition:max-height .8s var(--ez)}
+.acc .pn p{padding:0 24px 20px 66px;font-size:16px;color:#3A4967;margin:0}
+/* thư ngỏ */
+.sheet.ltr{background:linear-gradient(140deg,#061230 0%,#0C2764 48%,#194898 100%)}
+.sheet.ltr::before{background:radial-gradient(800px circle at 10% 26%,rgba(95,227,255,.13),transparent 62%),radial-gradient(900px circle at 100% 100%,rgba(63,140,255,.32),transparent 60%)}
+.ltr-g{display:grid;grid-template-columns:minmax(280px,.78fr) 1.6fr;gap:clamp(30px,5vw,88px);align-items:start}
+.ltr-p{position:sticky;top:108px;margin:0}
+.ltr-ph{position:relative;aspect-ratio:4/4.6;border-radius:20px;overflow:hidden;border:1px solid rgba(170,200,255,.32);background:radial-gradient(120% 90% at 50% 100%,#2E6FE0 0%,#143C86 48%,#0A1D4D 100%);box-shadow:0 44px 90px -44px rgba(0,2,10,.8),inset 0 1px 0 rgba(255,255,255,.2)}
+.ltr-ph::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(170,200,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(170,200,255,.09) 1px,transparent 1px);background-size:38px 38px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 78%);mask-image:linear-gradient(180deg,#000,transparent 78%)}
+.ltr-ph::after{content:"";position:absolute;left:50%;top:14%;width:92%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(160,205,255,.5),rgba(63,140,255,.14) 52%,transparent 70%);z-index:0}
+.ltr-ph img{position:absolute;z-index:1;left:50%;bottom:0;height:95%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 16px 30px rgba(2,8,26,.6))}
+.ltr-p figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 4px 0}
+.ltr-p figcaption b{font-weight:600;font-size:22px;letter-spacing:-.02em}
+.ltr-p figcaption small{color:var(--sky)}
+.ltr .big em{color:#A9BBE0}
+.ltr-t{columns:2;column-gap:46px;margin-top:clamp(30px,3.4vw,48px);padding-top:30px;border-top:1px solid rgba(170,200,255,.22);color:#D8E2F6;font-size:16.5px;line-height:1.7}
+.ltr-t p{margin:0 0 14px}
+.ltr-t b{color:#fff;font-weight:600}
+.ltr-t ul{list-style:none;margin:0 0 14px;break-inside:avoid}
+.ltr-t li{position:relative;padding:3px 0 3px 22px}
+.ltr-t li::before{content:"";position:absolute;left:0;top:.95em;width:12px;height:1px;background:var(--cyan)}
+.ltr-s{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:26px;padding-top:24px;border-top:1px solid rgba(170,200,255,.22)}
+.ltr-s small{color:var(--sky)}
+.ltr-s b{display:block;font-size:26px;font-weight:600;letter-spacing:-.025em;margin-top:6px}
+.wm{margin-top:20px;text-align:center;color:#7D8CAE;font-size:11.5px;letter-spacing:.14em}
+
+/* hành trình */
+.tline{background:linear-gradient(180deg,#040813 0%,#06122C 70%,#0A1D4D 160%)}
+.tl-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;display:flex;flex-direction:column;justify-content:center;padding:90px 0 40px}
+.tl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:0 var(--pad);margin-bottom:clamp(20px,4vh,54px)}
+.tl-head .h2{font-size:clamp(34px,4.2vw,66px)}
+.tl-count{color:var(--sky);text-align:right}
+.tl-count b{font-family:var(--mono);font-weight:400;font-size:34px;color:#fff;letter-spacing:-.02em}
+.tl-track{position:relative;display:flex;width:max-content;padding-left:var(--pad);will-change:transform}
+.tl-item{position:relative;flex:none;width:min(35vw,520px);padding-right:56px}
+.tl-end{flex:none;width:min(34vw,460px);align-self:flex-end;padding:0 0 6px 10px}
+.tl-end p{color:#B4C2E0;margin:10px 0 20px;font-size:17px}
+.tl-item .yr{font-weight:500;font-size:var(--yr);line-height:1.05;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(150,185,255,.4);transition:color 1s ease,-webkit-text-stroke-color 1s ease,text-shadow 1s ease}
+.tl-item.on .yr{color:#fff;-webkit-text-stroke-color:transparent;text-shadow:0 0 44px rgba(63,140,255,.55)}
+.tl-item .ax{height:64px;position:relative}
+.tl-item .ax i{position:absolute;left:0;top:50%;width:15px;height:15px;margin-top:-7px;border-radius:50%;background:#06122C;border:2px solid #5B76AE;transition:all .8s var(--ez)}
+.tl-item.on .ax i{background:#fff;border-color:var(--glow);box-shadow:0 0 0 6px rgba(63,140,255,.2),0 0 26px 6px rgba(63,140,255,.8)}
+.tl-item .dt{color:var(--sky)}
+.tl-item h3{margin:10px 0 8px;max-width:400px}
+.tl-item p{color:#B4C2E0;font-size:16px;max-width:400px}
+.tl-item .bd{opacity:.35;transform:translateY(10px);transition:opacity 1s ease,transform 1.2s var(--ez)}
+.tl-item.on .bd{opacity:1;transform:none}
+.tl-line{position:absolute;left:0;right:0;top:calc(var(--yr)*1.05 + 32px);height:1px;background:var(--dl)}
+.tl-fill{position:absolute;left:0;top:-1px;height:3px;width:0;background:linear-gradient(90deg,rgba(25,72,152,.4),var(--glow) 60%,var(--cyan));box-shadow:0 0 16px rgba(63,140,255,.9)}
+#tlfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.tl-note{padding:0 var(--pad);margin-top:clamp(18px,4vh,46px);color:var(--dm)}
+
+.tl-fill::after{content:"";position:absolute;right:-6px;bottom:-5px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px rgba(95,227,255,.85)}
+
+/* sản phẩm */
+.prod{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:clamp(20px,3vw,48px);align-items:stretch}
+.plist{display:flex;flex-direction:column;border-top:1px solid var(--dl)}
+.plist button{position:relative;display:flex;align-items:center;gap:16px;text-align:left;border:0;border-bottom:1px solid var(--dl);background:none;color:#A9B8D8;padding:17px 6px 17px 0;font-size:19px;font-weight:500;letter-spacing:-.015em;cursor:pointer;min-height:58px;transition:color .5s ease,padding .7s var(--ez)}
+.plist button i{font-style:normal;color:#6F86B8;transition:color .5s ease}
+.plist button::after{content:"→";font-family:var(--mono);margin-left:auto;opacity:0;transform:translateX(-8px);transition:all .6s var(--ez);color:var(--cyan)}
+.plist button:hover{color:#fff}
+.plist button.act{color:#fff;padding-left:14px}
+.plist button.act i{color:var(--cyan)}
+.plist button.act::after{opacity:1;transform:none}
+.plist button.act::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.pview{position:relative;border-radius:18px;overflow:hidden;min-height:560px;background:#050D22;border:1px solid var(--dl);box-shadow:0 0 80px -24px rgba(63,140,255,.7)}
+.pview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.2s ease,transform 2.6s var(--ez)}
+.pview img.on{opacity:1;transform:scale(1)}
+.pinfo{position:absolute;left:0;right:0;bottom:0;padding:130px 30px 28px;background:linear-gradient(180deg,rgba(4,8,19,0),rgba(4,8,19,.84) 50%,rgba(4,8,19,.97))}
+.pinfo b{display:block;font-weight:500;font-size:clamp(30px,3.4vw,52px);line-height:1.15;letter-spacing:-.035em}
+.pinfo p{margin-top:10px;max-width:720px;color:#D3DEF5;font-size:16.5px}
+.pinfo a{display:inline-block;margin-top:14px;color:var(--sky)}
+.pctl{position:absolute;right:20px;top:20px;display:flex;align-items:center;gap:8px;z-index:2}
+.pctl span{padding:8px 11px;border-radius:9px;background:rgba(5,12,32,.66);border:1px solid rgba(150,185,255,.3)}
+.pctl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(190,215,255,.45);background:rgba(5,12,32,.6);cursor:pointer;font-family:var(--mono);font-size:16px;transition:background .4s ease}
+.pctl button:hover{background:var(--glow)}
+
+/* dự án */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chips button{min-height:44px;font-size:15px;font-weight:500;color:#33425F;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:all .4s ease}
+.chips button sup{font-family:var(--mono);font-size:11px;margin-left:6px;color:#7E8CA8}
+.chips button.act{color:#fff;border-color:transparent;background:linear-gradient(135deg,#143C86,#2E7BFF);box-shadow:0 10px 26px -10px rgba(46,123,255,.95)}
+.chips button.act sup{color:#CFE2FF}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pj{display:block;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .8s var(--ez),box-shadow .8s ease,border-color .5s ease}
+.pj:hover{transform:translateY(-5px);box-shadow:0 30px 60px -34px rgba(46,123,255,.75);border-color:rgba(46,123,255,.45)}
+.pj .ph{height:220px;overflow:hidden;background:#DCE6F7}
+.pj .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.8s var(--ez)}
+.pj:hover .ph img{transform:scale(1.06)}
+.pj .bd{position:relative;z-index:2;padding:18px 20px 20px}
+.pj .ty{color:#2F5DB5;font-size:11.5px}
+.pj b{display:block;margin-top:6px;font-weight:600;font-size:21px;line-height:1.25;letter-spacing:-.02em;color:var(--ink)}
+.pj p{margin-top:8px;font-size:15px;line-height:1.5;color:#44536F}
+.pj .kv{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pj .kv span{font-family:var(--mono);font-size:12px;padding:5px 9px;border-radius:7px;background:#EDF2FB;color:#143C86}
+@keyframes pjin{from{opacity:0;transform:translateY(26px)}}
+.js .pj{animation:pjin 1s var(--ez) both}
+.more{display:flex;justify-content:center;margin-top:30px}
+
+/* chất lượng */
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px)}
+.panel{border-radius:18px;padding:clamp(22px,2.6vw,36px);background:rgba(255,255,255,.035);border:1px solid var(--dl)}
+.panel>p{margin-top:12px;color:#C3D0EC}
+.certs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:26px;border-top:1px solid var(--dl);border-left:1px solid var(--dl)}
+.certs span{padding:18px 14px;border-right:1px solid var(--dl);border-bottom:1px solid var(--dl);font-weight:500;font-size:19px;letter-spacing:-.02em;transition:background .5s ease}
+.certs span:hover{background:rgba(63,140,255,.14)}
+.certs span small{display:block;color:var(--dm);font-size:10.5px;margin-bottom:8px}
+.quote{font-weight:500;font-size:clamp(24px,2.5vw,36px);line-height:1.26;letter-spacing:-.03em}
+.cm{list-style:none;margin-top:22px;border-top:1px solid var(--dl)}
+.cm li{display:grid;grid-template-columns:40px 1fr;gap:8px;padding:13px 0;border-bottom:1px solid var(--dl);color:#C3D0EC;font-size:16px}
+.cm li i{font-style:normal;color:var(--cyan);padding-top:3px}
+
+/* tin tức */
+.news{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,3vw,48px)}
+.nmain{display:block}
+.nmain .frame{border-radius:16px;aspect-ratio:4/3;border:1px solid var(--line)}
+.nmain .frame img{transition:transform 1.8s var(--ez)}
+.nmain:hover .frame img{transform:scale(1.04)}
+.dt{color:#2F5DB5}
+.nmain .bd{padding:20px 0 0}
+.nmain b{display:block;margin:10px 0 10px;font-weight:600;font-size:clamp(22px,2vw,28px);line-height:1.25;letter-spacing:-.025em;color:var(--ink)}
+.nmain p{color:#44536F;font-size:16px}
+.nlist{border-top:1px solid var(--line);align-self:start}
+.nit{display:grid;grid-template-columns:112px 1fr auto;gap:14px;align-items:start;padding:17px 0;border-bottom:1px solid var(--line);transition:padding .7s var(--ez),background .5s ease}
+.nit:hover{padding-left:10px;background:rgba(46,123,255,.05)}
+.nit .dt{padding-top:4px}
+.nit b{font-size:17px;line-height:1.4;font-weight:500;letter-spacing:-.01em;color:var(--ink)}
+.nit img{width:104px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.nit.im::after{display:none}
+.nit::after{content:"→";font-family:var(--mono);color:var(--blue);opacity:.4;transition:opacity .4s ease,transform .6s var(--ez)}
+.nit:hover::after{opacity:1;transform:translateX(4px)}
+
+/* tuyển dụng, cổ đông */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,72px)}
+.pane p{margin-top:14px;color:#3A4967;font-size:17px}
+.pane .h2{font-size:clamp(30px,3.3vw,50px)}
+.rows{margin-top:26px;border-top:1px solid var(--line)}
+.rows a{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:58px;padding:13px 0;border-bottom:1px solid var(--line);font-weight:500;font-size:17px;color:var(--ink);transition:padding .7s var(--ez),color .4s ease}
+.rows a:hover{padding-left:10px;color:var(--blue)}
+.rows small{color:#2F5DB5;white-space:nowrap}
+.rows a.ar::after{content:"→";font-family:var(--mono);color:var(--blue)}
+
+/* đối tác, liên hệ */
+.mq{overflow:hidden;margin:0 calc(var(--pad)*-1);border-top:1px solid var(--dl);border-bottom:1px solid var(--dl)}
+.mq div{display:flex;width:max-content;animation:mq 90s linear infinite}
+.mq span{font-weight:500;font-size:24px;letter-spacing:-.02em;white-space:nowrap;padding:22px 34px;color:#C9D8F5;border-right:1px solid var(--dl)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq:hover div{animation-play-state:paused}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px)}
+.row{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:13px 0;border-top:1px solid var(--dl);font-size:16.5px}
+.row small{color:var(--dm);padding-top:4px}
+.row a{color:#fff;border-bottom:1px solid rgba(150,185,255,.4)}
+.units{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.unit{border-radius:12px;padding:15px 16px;border:1px solid var(--dl);font-size:14.5px;line-height:1.5;color:#B4C2E0}
+.unit b{display:block;font-size:15px;font-weight:600;color:#fff;margin-bottom:4px}
+.unit a{color:var(--sky)}
+form label{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dm);margin:16px 0 7px}
+form input,form select,form textarea{width:100%;min-height:52px;border-radius:11px;border:1px solid rgba(150,185,255,.3);background:rgba(4,10,30,.55);color:#fff;font:400 16.5px var(--sans);padding:12px 15px;outline:none;transition:border-color .4s ease,box-shadow .4s ease}
+form select option{color:#0B1530}
+form textarea{min-height:112px;resize:vertical}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(95,227,255,.2)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ok{display:none;margin-top:14px;padding:12px 14px;border-radius:11px;background:rgba(95,227,255,.1);border:1px solid rgba(95,227,255,.45);font-size:15px}
+.foot{background:#02050d}
+.foot .in{padding-top:64px;padding-bottom:120px;color:#93A1BF;font-size:15px}
+.foot .g{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:28px}
+.foot h5{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:#fff;margin-bottom:12px}
+.foot a{display:block;padding:5px 0;transition:color .3s ease}
+.foot a:hover{color:#fff}
+.foot .bt{margin-top:40px;padding-top:20px;border-top:1px solid var(--dl);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:13.5px}
+
+/* bảng lệnh và menu đầy đủ */
+.ov{position:fixed;inset:0;z-index:90;display:none;justify-content:center;background:rgba(2,5,14,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:auto}
+.ov.open{display:flex}
+.cmd{align-items:flex-start;padding:13vh var(--pad) 40px}
+.box{width:min(720px,100%);border-radius:16px;background:linear-gradient(170deg,#0D1E49,#07122B);border:1px solid rgba(150,185,255,.3);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 40px 120px -20px rgba(0,0,0,.8),0 0 90px -20px rgba(63,140,255,.7);overflow:hidden;animation:pop .5s var(--ez)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}}
+.box .q{display:flex;align-items:center;gap:12px;padding:6px 16px;border-bottom:1px solid var(--dl)}
+.box .q svg{flex:none;color:var(--sky)}
+.box input{flex:1;height:58px;border:0;background:none;color:#fff;font:400 18px var(--sans);outline:none;min-width:0}
+.box input::placeholder{color:#7D8CAE}
+.box .q button{font-family:var(--mono);font-size:11.5px;padding:6px 9px;border-radius:7px;border:1px solid rgba(150,185,255,.3);background:rgba(255,255,255,.05);color:#C9D8F5;cursor:pointer;min-height:34px}
+.res{max-height:min(52vh,460px);overflow:auto;padding:8px}
+.res h6{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:#7D8CAE;padding:12px 10px 6px}
+.res button,.res a{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:48px;padding:10px 12px;border-radius:10px;border:0;background:none;color:#E3ECFF;font-size:16px;font-weight:400;cursor:pointer}
+.res small{font-family:var(--mono);font-size:11px;color:#7D8CAE;white-space:nowrap;text-transform:uppercase;letter-spacing:.06em}
+.res .sel{background:rgba(63,140,255,.2);color:#fff;box-shadow:inset 2px 0 0 var(--cyan)}
+.res .none{padding:18px 12px;color:#93A1BF;font-size:15.5px}
+.box .ft{display:flex;gap:18px;flex-wrap:wrap;padding:11px 16px;border-top:1px solid var(--dl);color:#7D8CAE;font-family:var(--mono);font-size:11px;letter-spacing:.04em}
+.box .ft kbd{font-family:var(--mono);padding:2px 6px;border-radius:5px;background:rgba(150,185,255,.14);color:#C9D8F5;margin-right:6px}
+.x{background:none;border:0;color:#A9C6FF;font-size:15px;font-weight:500;cursor:pointer;min-height:44px;padding:4px 10px}
+.mega{align-items:flex-start;padding:96px var(--pad) 110px;background:rgba(3,7,20,.9)}
+.mega .in2{width:min(1180px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:26px 34px}
+.mega h4{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--sky);margin-bottom:10px}
+.mega a{display:block;padding:10px 0;color:#DCE7FB;font-size:19px;font-weight:500;letter-spacing:-.015em;border-bottom:1px solid var(--dl);transition:padding .6s var(--ez),color .3s ease}
+.mega a:hover{color:#fff;padding-left:8px}
+.mega .x{position:fixed;right:var(--pad);top:18px;color:#fff;font-size:15px;border:1px solid rgba(150,185,255,.35);border-radius:11px;padding:8px 14px;background:rgba(10,22,54,.8)}
+
+@media(max-width:1280px){.pill a.opt{display:none}}
+@media(max-width:1000px){
+  body{font-size:16.5px}
+  .pill,.rail,.nav .uvr{display:none}
+  .ibtn{display:flex}
+  .snd{width:46px;padding:0;justify-content:center}
+  .snd .lb{display:none}
+  .dock{display:flex}
+  .plate-logo img{height:32px}
+  .sheet{border-radius:22px 22px 0 0}
+  .hero{height:420vh}
+  .rim{background:radial-gradient(520px circle at 90% -6%,rgba(63,140,255,.26),transparent 70%),linear-gradient(0deg,rgba(4,8,19,.92) 0%,rgba(4,8,19,.6) 34%,rgba(4,8,19,0) 58%)}
+  .hero-copy{left:var(--pad);right:var(--pad);width:auto;bottom:104px}
+  .h1{font-size:clamp(46px,14vw,92px)}
+  .hero-copy .lead{font-size:16.5px;margin-top:16px}
+  .hero-copy .cta{margin-top:20px}
+  .hero-copy .cta .ghost{display:none}
+  .hud{right:var(--pad);bottom:auto;top:84px}
+  .hud b{font-size:26px;margin:2px 0 6px}
+  .hud .pb{width:120px}
+  .hud small{display:none}
+  .tagp::after{width:18px}
+  .tagp span{font-size:10px;padding:4px 6px}
+  .hint{display:none}
+  .msg2{left:var(--pad);right:var(--pad);width:auto;bottom:104px}
+  .photo{left:var(--pad);right:var(--pad);top:84px;bottom:auto;height:46vh}
+  .photo .cap{font-size:10px;padding:40px 14px 12px}
+  .head{margin-bottom:30px}
+  .spec{grid-template-columns:1fr 1fr}
+  .spec>div{padding:20px 14px 22px}
+  .spec>div:nth-child(odd){border-left:0;padding-left:0}
+  .spec>div:nth-child(n+3){border-top:1px solid var(--dl)}
+  .spec b{margin:12px 0 8px}
+  .spec small{font-size:10.5px}
+  .svcs{flex-direction:column;height:auto}
+  .svc,.svc.act{flex:none;height:330px;padding:20px}
+  .svc p{opacity:1;transform:none;width:auto;font-size:15.5px}
+  .svc .ix{left:20px;top:18px}
+  .vision{grid-template-columns:1fr;gap:14px}
+  .ltr-g{grid-template-columns:1fr}
+  .ltr-p{position:static;max-width:440px}
+  .ltr-ph{aspect-ratio:1/1.02}
+  .ltr-t{columns:1}
+  .about,.prod,.qa,.news,.two,.ct{grid-template-columns:1fr}
+  .about p{font-size:17px}
+  .acc button{padding:14px 18px;font-size:16.5px}
+  .acc h3{padding:18px 18px 12px}
+  .acc .pn p{padding:0 18px 18px 60px}
+  .tl-pin{position:relative;height:auto;display:block;padding:84px 0 70px}
+  .tl-head{display:block}
+  .tl-count{display:none}
+  .tl-track{display:block;width:auto;padding:26px var(--pad) 0}
+  .tl-item{width:auto;padding:0 0 38px 34px}
+  .tl-item .yr{font-size:68px}
+  .tl-item .ax{height:0;position:static}
+  .tl-item .ax i{left:-7px;top:34px;margin:0}
+  .tl-item .bd{margin-top:6px}
+  .tl-line{left:var(--pad);right:auto;top:26px;bottom:38px;width:1px;height:auto}
+  .tl-fill{left:-1px;top:0;width:3px!important;height:0;background:linear-gradient(180deg,rgba(25,72,152,.4),var(--glow) 60%,var(--cyan))}
+  .tl-note{display:none}
+  .tl-end{width:auto;padding:6px 0 0 34px}
+  .plist{flex-direction:row;overflow-x:auto;gap:8px;border:0;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 6px;scrollbar-width:none}
+  .plist::-webkit-scrollbar{display:none}
+  .plist button{flex:none;white-space:nowrap;padding:11px 15px;min-height:48px;font-size:16px;border:1px solid var(--dl);border-radius:10px;gap:10px}
+  .plist button::after,.plist button.act::before{display:none}
+  .plist button.act{padding-left:15px;background:linear-gradient(135deg,#1B4FB0,#2E7BFF);border-color:transparent}
+  .plist button.act i{color:#fff}
+  .pview{min-height:470px}
+  .pinfo{padding:90px 18px 20px}
+  .pctl{right:12px;top:12px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--pad)*-1) 18px;padding:0 var(--pad) 4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:none;white-space:nowrap}
+  .pgrid{grid-template-columns:1fr 1fr;gap:10px}
+  .pj .ph{height:118px}
+  .pj .bd{padding:12px 12px 14px}
+  .pj b{font-size:16.5px}
+  .pj p{display:none}
+  .pj .ty{font-size:10px}
+  .pj .kv{margin-top:10px;gap:4px}
+  .pj .kv span{font-size:10.5px;padding:4px 6px}
+  .certs{grid-template-columns:1fr 1fr}
+  .nit{grid-template-columns:86px 1fr auto;gap:10px}
+  .nit img{width:76px}
+  .nit b{font-size:16px}
+  .units,.r2{grid-template-columns:1fr}
+  .mq span{font-size:19px;padding:16px 22px}
+  .foot .g{grid-template-columns:1fr 1fr}
+  .mega .in2{grid-template-columns:1fr 1fr;gap:22px}
+  .mega a{font-size:17px}
+  .cmd{padding:76px 12px 20px}
+  .box .ft{display:none}
+  .res{max-height:60vh}
+}
+@media(max-width:520px){.mega .in2{grid-template-columns:1fr}.foot .g{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.snd{animation:none}.mq div{animation:none}.js .rv,.js .rvl .ln>b,.js .frame.fx,.js .frame.fx img{transition-duration:.01s}}
+
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar"></div>
+
+<header class="nav" id="nav">
+  <a class="plate-logo" href="#top" data-go="top" aria-label="AMECC – Trang chủ"><img src="img/logo.png" data-im="logo" alt="AMECC – Cùng xây ngày mai"></a>
+  <nav class="pill" aria-label="Điều hướng chính">
+    <a href="#gioithieu" data-go="gioithieu">Giới thiệu</a><a href="#sanpham" data-go="sanpham">Sản phẩm</a><a href="#duan" data-go="duan">Dự án</a><a href="#tintuc" data-go="tintuc">Tin tức</a><a class="opt" href="#tuyendung" data-go="tuyendung">Tuyển dụng</a><a class="opt" href="#codong" data-go="codong">Cổ đông</a><a href="#lienhe" data-go="lienhe">Liên hệ</a>
+    <button class="mm" type="button" data-open="mega"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4.5h12M2 8h12M2 11.5h12"/></svg>Tất cả</button>
+    <button class="ask" type="button" data-open="ask"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>Hỏi AMECC<kbd>Ctrl K</kbd></button>
+  </nav>
+  <div class="nav-r">
+    <button class="ibtn" type="button" data-open="ask" aria-label="Hỏi AMECC"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg></button>
+    <button class="ibtn" type="button" data-open="mega" aria-label="Mở menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4.5h12M2 8h12M2 11.5h12"/></svg></button>
+    <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Bật âm thanh"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lb">Âm thanh</span></button>
+    <button class="uvr" type="button" data-go="lienhe"><div class="uvr-blob1"></div><div class="uvr-blob2"></div><div class="uvr-inner">Báo giá</div></button>
+  </div>
+</header>
+
+<div class="rail" id="rail"></div>
+
+<nav class="dock" id="dock" aria-label="Điều hướng nhanh">
+  <button type="button" data-go="gioithieu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17V8l7-5 7 5v9M8 17v-5h4v5"/></svg>Giới thiệu</button>
+  <button type="button" data-go="sanpham"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l7-3 7 3v8l-7 3-7-3zM3 6l7 3 7-3M10 9v8"/></svg>Sản phẩm</button>
+  <button type="button" class="cta" data-go="lienhe"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16L16 4M8 4h8v8"/></svg>Báo giá</button>
+  <button type="button" data-go="duan"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17h14M5 17V7h4v10M11 17V3h4v14"/></svg>Dự án</button>
+  <button type="button" data-go="tintuc"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h11v12H5a2 2 0 0 1-2-2zM14 8h3v6a2 2 0 0 1-2 2M6 8h5M6 11h5"/></svg>Tin tức</button>
+</nav>
+
+<main id="top">
+<section class="sheet hero" id="hero">
+  <div class="pin">
+    <div class="fallback"></div>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="rim"></div>
+    <div class="tagp mono" data-a="0"><span>01 · Kết cấu thép</span></div>
+    <div class="tagp mono" data-a="1"><span>02 · Ống công nghệ</span></div>
+    <div class="tagp mono" data-a="2"><span>03 · Thiết bị</span></div>
+    <div class="hero-copy" id="heroCopy">
+      <div class="tag mono up">AMECC JSC · Hải Phòng · Từ 2008</div>
+      <h1 class="h1"><span class="ln"><b>Cùng xây</b></span><span class="ln"><b>ngày mai.</b></span></h1>
+      <p class="lead up">Gia công chế tạo, xây dựng lắp đặt và sửa chữa bảo dưỡng cho nhà máy nhiệt điện, lọc hóa dầu, hóa chất trong nước và quốc tế.</p>
+      <div class="cta up"><a class="btn" href="#nangluc" data-go="nangluc">Xem năng lực</a><a class="btn ghost" href="https://amecc.com.vn/ho-so-nang-luc/amecc---ho-so-nang-luc-n1756.html" target="_blank" rel="noopener">Hồ sơ năng lực</a></div>
+    </div>
+    <div class="hud mono" id="hud"><div class="up">Quét 3D kết cấu module<b id="hudN">000%</b><div class="pb"><i id="hudB"></i></div><small>Mô hình minh họa, không phải bản vẽ dự án</small></div></div>
+    <div class="msg2" id="msg2">
+      <div class="tag mono">Từ nhà máy đến công trường</div>
+      <h2 class="h2"><span class="ln"><b class="sl">Hai nhà máy,</b></span><span class="ln"><b class="sl">210.000 m²</b></span><span class="ln"><b class="sl"><em>tại Hải Phòng.</em></b></span></h2>
+      <p class="lead" style="margin-top:20px;color:#C3D0EC;max-width:460px">Chế tạo thiết bị và kết cấu thép, năng lực gia công chế tạo khoảng 30.000 tấn mỗi năm.</p>
+    </div>
+    <div class="photo" id="photo"><img src="img/module.webp" data-im="module" alt="Kết cấu thép module tại nhà máy"><div class="cap mono"><span>Ảnh thực tế</span><span>Kết cấu thép module tại nhà máy</span></div></div>
+    <div class="hint mono" id="hint"><i></i>Cuộn để quét</div>
+  </div>
+</section>
+
+<section class="sheet dk" id="nangluc" data-name="Năng lực">
+  <div class="in">
+    <div class="head"><div><div class="tag mono">01 — Năng lực</div><h2 class="h2 rvl"><span class="ln"><b>Ba mảng việc,</b></span><span class="ln"><b><em>một đầu mối.</em></b></span></h2></div><p class="rv">Từ gia công chế tạo trong nhà máy đến lắp đặt và bảo dưỡng tại công trình.</p></div>
+    <div class="spec rv" id="spec">
+      <div><small class="mono">01 · Gia công chế tạo</small><b><span class="n" data-to="30000">0</span>+<u>tấn/năm</u></b><p>Năng lực gia công chế tạo kết cấu thép và thiết bị.</p></div>
+      <div><small class="mono">02 · Ống công nghệ</small><b><span class="n" data-to="300000">0</span><u>ID/năm</u></b><p>Năng lực gia công ống công nghệ.</p></div>
+      <div><small class="mono">03 · Nhà máy</small><b><span class="n" data-to="210000">0</span><u>m²</u></b><p>Tổng diện tích hai nhà máy chế tạo.</p></div>
+      <div><small class="mono">04 · Lắp đặt</small><b><span class="n" data-to="600">0</span><u>MW</u></b><p>Công suất lớn nhất của lò hơi phát điện lắp đặt trọn bộ.</p></div>
+    </div>
+    <div class="svcs" id="svcs">
+      <a class="svc act" href="https://amecc.com.vn/gia-cong-che-tao-l70102.html" target="_blank" rel="noopener"><div class="frame fx"><img src="img/sp_vessel.webp" data-im="sp_vessel" alt="Thiết bị chế tạo tại nhà máy" loading="lazy"></div><span class="ix mono">01</span><span class="arr" aria-hidden="true">→</span><h3 class="h3">Gia công chế tạo</h3><p>Kết cấu thép, thiết bị như ống khói, trao đổi nhiệt với công suất trên 30.000 tấn/năm và 300.000 ID ống công nghệ.</p></a>
+      <a class="svc" href="https://amecc.com.vn/thi-cong-lap-dat-l70103.html" target="_blank" rel="noopener"><div class="frame fx"><img src="img/hero.webp" data-im="hero" alt="Kết cấu thép tại công trường" loading="lazy"></div><span class="ix mono">02</span><span class="arr" aria-hidden="true">→</span><h3 class="h3">Xây dựng, lắp đặt</h3><p>Lắp đặt trọn bộ nhà máy nhiệt điện đốt than công suất 300 MW, trọn bộ lò hơi phát điện công suất tới 600 MW.</p></a>
+      <a class="svc" href="https://amecc.com.vn/sua-chua-bao-duong-l70104.html" target="_blank" rel="noopener"><div class="frame fx"><img src="img/thermal.webp" data-im="thermal" alt="Nhà máy nhiệt điện" loading="lazy"></div><span class="ix mono">03</span><span class="arr" aria-hidden="true">→</span><h3 class="h3">Sửa chữa, bảo dưỡng</h3><p>Đại tu, sửa chữa, bảo dưỡng định kỳ nhà máy nhiệt điện đốt than, lọc hóa dầu, hóa chất.</p></a>
+    </div>
+    <div class="vision rv"><small class="mono">Tầm nhìn</small><p class="big">Khẳng định vị thế công ty hàng đầu tại Việt Nam <em>trong lĩnh vực gia công chế tạo, xây lắp và xuất khẩu ra thị trường thế giới.</em></p></div>
+  </div>
+</section>
+
+<section class="sheet lt" id="gioithieu" data-name="Giới thiệu">
+  <div class="in">
+    <div class="head"><div><div class="tag mono">02 — Giới thiệu chung</div><h2 class="h2 rvl"><span class="ln"><b>AMECC JSC,</b></span><span class="ln"><b><em>từ năm 2008.</em></b></span></h2></div></div>
+    <div class="about">
+      <div class="rv">
+        <p>Tiền thân là Công ty Cổ phần LISEMCO 2, thành lập năm 2008, đổi tên thành AMECC JSC vào ngày 25/4/2016. AMECC đang đồng hành cùng cả nước phát triển ngành công nghiệp chế tạo, xây lắp, với mục tiêu trở thành nhà thầu chính cho các dự án lớn, trọng điểm của quốc gia.</p>
+        <ul class="facts">
+          <li><i class="mono">01</i>Đội ngũ cán bộ quản lý giàu kinh nghiệm, nhân viên chuyên nghiệp, công nhân lành nghề và thợ hàn đạt chứng chỉ quốc tế.</li>
+          <li><i class="mono">02</i>Hai nhà máy chế tạo thiết bị và kết cấu thép, tổng diện tích 210.000 m², năng lực gia công chế tạo khoảng 30.000 tấn/năm.</li>
+          <li><i class="mono">03</i>Công ty cổ phần mạ kẽm AMECC chuyên mạ kẽm nhúng nóng, chiều dày lớp mạ lên đến 130 µm.</li>
+          <li><i class="mono">04</i>Công ty cổ phần thương mại AMECC Wei Sheng cung cấp vật liệu kim loại: thép tấm, thép hình, thép mạ, ống thép, bu lông, dây hàn, que hàn.</li>
+        </ul>
+      </div>
+      <div class="acc rv" id="acc"><h3 class="mono">Sản phẩm và dịch vụ chính</h3></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet dk ltr" id="thungo" data-name="Thư ngỏ">
+  <div class="in">
+    <div class="ltr-g">
+      <figure class="ltr-p rv">
+        <div class="ltr-ph"><img src="img/tgd.webp" data-im="tgd" alt="Ông Nguyễn Văn Thọ, Tổng Giám đốc AMECC"></div>
+        <figcaption><b>Nguyễn Văn Thọ</b><small class="mono">Tổng Giám đốc</small></figcaption>
+      </figure>
+      <div>
+        <div class="tag mono">Thư ngỏ</div>
+        <p class="big rv">“Chúng tôi đánh giá sự thành công dựa trên sự hài lòng của khách hàng và các đối tác. <em>Sự thành công đó tất yếu phải dựa trên các yếu tố về chất lượng, dịch vụ chuẩn mực quốc tế, yếu tố an toàn tuyệt đối trong sản xuất và thi công, đảm bảo giá thành hợp lý, đúng tiến độ.”</em></p>
+        <div class="ltr-t rv">
+          <p><b>Kính gửi Quý khách hàng,</b></p>
+          <p>Công ty Cổ phần Cơ khí Xây dựng AMECC xin được gửi tới Quý khách hàng lời chúc sức khỏe và lời chào trân trọng nhất.</p>
+          <p>Kính thưa Quý khách hàng! Tiền thân là Công ty Cổ phần LISEMCO 2, được đổi tên thành Công ty Cổ phần Cơ khí Xây dựng AMECC từ năm 2016, với thiện chí hợp tác để cùng phát triển, cùng mang đến những giá trị tốt đẹp nhất cho khách hàng thông qua những sản phẩm và dịch vụ mà AMECC hiện đang cung cấp như:</p>
+          <ul><li>Gia công chế tạo kết cấu thép và thiết bị;</li><li>Sản phẩm mạ kẽm nhúng nóng;</li><li>Xây dựng và lắp đặt các hạng mục dự án;</li><li>Tổng thầu, nhà thầu EPC các dự án dân dụng và công nghiệp.</li></ul>
+          <p>Cùng với đội ngũ nhân sự dày dặn kinh nghiệm, chuyên môn cao kết hợp với các dây chuyền sản xuất, hệ thống trang thiết bị hiện đại vận hành theo tiêu chuẩn ISO, chúng tôi cam kết cung cấp những sản phẩm và dịch vụ đạt tiêu chí chất lượng tốt, vượt tiến độ.</p>
+          <p>AMECC chân thành cảm ơn Quý khách hàng trong và ngoài nước như: Samsung, BHI, Hyundai, Sankyu, Marubeni, Kirchner, EVN, PVN… và rất nhiều những khách hàng thân thiết đã và đang đồng hành, hợp tác, chia sẻ cùng với chúng tôi trong suốt thời gian qua, cũng như đã tin tưởng để chúng tôi có cơ hội góp phần khẳng định chính mình, nâng cao hình ảnh và thương hiệu của Quý khách hàng trong quá trình phát triển và hội nhập.</p>
+          <p>Một lần nữa, AMECC rất mong luôn nhận được sự hợp tác ủng hộ của Quý khách hàng trong thời gian tới. Trân trọng cảm ơn!</p>
+        </div>
+        <div class="ltr-s rv"><div><small class="mono">Tổng Giám đốc</small><b>Nguyễn Văn Thọ</b></div><a class="btn" href="https://amecc.com.vn/ho-so-nang-luc/amecc---ho-so-nang-luc-n1756.html" target="_blank" rel="noopener">Hồ sơ năng lực</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet tline" id="hanhtrinh" data-name="Hành trình">
+  <div class="tl-pin">
+    <div class="tl-head"><div><div class="tag mono">03 — Hành trình</div><h2 class="h2 rvl"><span class="ln"><b style="background:linear-gradient(100deg,#fff,#DCE9FF 46%,#7FB2FF);-webkit-background-clip:text;background-clip:text;color:transparent">Từ 2008 <em style="-webkit-text-fill-color:var(--dm)">đến hôm nay.</em></b></span></h2></div><div class="tl-count mono">Mốc<br><b id="tlN">01</b> / <span id="tlT">06</span></div></div>
+    <div class="tl-track" id="tlTrack"><div class="tl-line"><div class="tl-fill" id="tlFill"></div></div></div>
+    <div class="tl-note mono">Cuộn để đi dọc các mốc</div>
+    <canvas id="tlfx" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<section class="sheet dk" id="sanpham" data-name="Sản phẩm">
+  <div class="in">
+    <div class="head"><div><div class="tag mono">04 — Sản phẩm &amp; Dịch vụ</div><h2 class="h2 rvl"><span class="ln"><b>Tám dòng</b></span><span class="ln"><b><em>sản phẩm.</em></b></span></h2></div><p class="rv">Chọn một dòng sản phẩm để xem hình ảnh và mô tả.</p></div>
+    <div class="prod rv">
+      <div class="plist" id="plist" role="tablist"></div>
+      <div class="pview" id="pview"><div class="pctl"><span class="mono" id="pcount">01 / 08</span><button type="button" id="pprev" aria-label="Sản phẩm trước">←</button><button type="button" id="pnext" aria-label="Sản phẩm sau">→</button></div><div class="pinfo"><b id="pname"></b><p id="pdesc"></p><a class="mono" id="plink" href="#" target="_blank" rel="noopener">Xem thư viện hình ảnh trên amecc.com.vn →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet lt" id="duan" data-name="Dự án">
+  <div class="in">
+    <div class="head"><div><div class="tag mono">05 — Dự án</div><h2 class="h2 rvl"><span class="ln"><b>Dấu ấn AMECC.</b></span></h2></div><p class="rv">21 dự án đang giới thiệu trên website hiện tại, kèm khối lượng và dạng sản phẩm.</p></div>
+    <div class="chips" id="chips"></div>
+    <div class="pgrid" id="pgrid"></div>
+    <div class="more"><button class="btn" id="moreBtn" type="button">Xem tất cả dự án</button></div>
+  </div>
+</section>
+
+<section class="sheet dk" id="chatluong" data-name="Chất lượng">
+  <div class="in">
+    <div class="head"><div><div class="tag mono">06 — Chất lượng · An toàn</div><h2 class="h2 rvl"><span class="ln"><b>Chuẩn quốc tế,</b></span><span class="ln"><b><em>an toàn trước hết.</em></b></span></h2></div></div>
+    <div class="qa">
+      <div class="panel rv"><h3 class="h3">Hệ thống quản lý chất lượng</h3><p>Hệ thống quản lý chất lượng của AMECC tuân thủ theo hệ thống quốc tế ISO 9001:2015, đồng thời tuân thủ những tiêu chuẩn sản phẩm đặc thù như ASME, CWB, EN 1090, AISC.</p><div class="certs" id="certs"></div><p style="margin-top:24px"><a class="btn ghost" href="https://amecc.com.vn/muc-tieu-chat-luong/he-thong-quan-ly-chat-luong-n1978.html" target="_blank" rel="noopener">Xem chứng chỉ</a></p></div>
+      <div class="panel rv"><p class="quote" style="margin:0;color:#fff">“An toàn mang lại hạnh phúc cho mọi người, mọi nhà và cho toàn doanh nghiệp”</p><ul class="cm"><li><i class="mono">01</i>Mọi hoạt động được thực hiện an toàn, trong môi trường làm việc an toàn cho nhân viên, khách hàng và cộng đồng.</li><li><i class="mono">02</i>Phòng ngừa chấn thương, suy giảm sức khỏe cho mọi người trong phạm vi kiểm soát của Công ty.</li><li><i class="mono">03</i>Đào tạo và cung cấp thông tin an toàn cho nhân viên và nhà thầu phụ.</li><li><i class="mono">04</i>Duy trì hệ thống quản lý an toàn, sức khỏe nghề nghiệp theo ISO 45001:2018 và không ngừng cải tiến.</li></ul><p style="margin-top:24px"><a class="btn ghost" href="https://amecc.com.vn/chinh-sach-an-toan/chinh-sach-an-toan-n1979.html" target="_blank" rel="noopener">Chính sách an toàn đầy đủ</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet lt" id="tintuc" data-name="Tin tức">
+  <div class="in">
+    <div class="head"><div><div class="tag mono">07 — Tin tức</div><h2 class="h2 rvl"><span class="ln"><b>Hoạt động</b></span><span class="ln"><b><em>mới nhất.</em></b></span></h2></div><div class="rv" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ghost" href="https://web.facebook.com/ameccjsc.com.vn" target="_blank" rel="noopener">Fanpage AMECC</a><a class="btn" href="https://amecc.com.vn/tin-tuc-hoat-dong-l70086.html" target="_blank" rel="noopener">Tất cả tin tức</a></div></div>
+    <div class="news"><a class="nmain rv" id="nmain" href="#" target="_blank" rel="noopener"></a><div class="nlist rv" id="nlist"></div></div>
+  </div>
+</section>
+
+<section class="sheet lt w" id="tuyendung" data-name="Tuyển dụng">
+  <div class="in">
+    <div class="two">
+      <div class="pane rv"><div class="tag mono">08 — Tuyển dụng</div><h2 class="h2">Mọi việc bắt đầu <em>từ con người.</em></h2><p>Con người là tài sản vô giá, là sức mạnh của doanh nghiệp, là nhân tố quyết định trong việc nâng cao năng lực cạnh tranh. Ngay từ buổi đầu thành lập, AMECC đã xây dựng chiến lược phát triển nguồn nhân lực.</p>
+        <div class="rows" id="jobs"></div>
+        <p style="margin-top:24px"><a class="btn" href="https://amecc.com.vn/thong-bao-tuyen-dung-l70099.html" target="_blank" rel="noopener">Xem thông báo tuyển dụng</a></p></div>
+      <div class="pane rv" id="codong"><div class="tag mono">09 — Quan hệ cổ đông</div><h2 class="h2">Thông tin <em>cho cổ đông.</em></h2><p>Điều lệ, báo cáo và công bố thông tin của Công ty Cổ phần Cơ khí Xây dựng AMECC.</p><div class="rows" id="ir"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet dk" id="lienhe" data-name="Liên hệ">
+  <div class="in">
+    <div class="tag mono">Đối tác khách hàng</div>
+    <div class="mq" style="margin-bottom:clamp(60px,8vw,120px)"><div id="mq"></div></div>
+    <div class="head"><div><div class="tag mono">10 — Liên hệ</div><h2 class="h2 rvl"><span class="ln"><b>Cùng xây</b></span><span class="ln"><b><em>ngày mai.</em></b></span></h2></div><p class="rv">Gửi yêu cầu báo giá hoặc liên hệ trực tiếp bộ phận kinh doanh.</p></div>
+    <div class="ct">
+      <div class="panel rv">
+        <h3 class="h3">Công ty Cổ phần Cơ khí Xây dựng AMECC</h3>
+        <div style="margin-top:18px">
+          <div class="row"><small class="mono">Địa chỉ</small><span>Km 35, Quốc lộ 10, xã An Quang, TP. Hải Phòng</span></div>
+          <div class="row"><small class="mono">Điện thoại</small><span><a href="tel:+842253922786">(+84) 2253.922786</a></span></div>
+          <div class="row"><small class="mono">Fax</small><span>(+84) 2253.922783</span></div>
+          <div class="row"><small class="mono">Email</small><span><a href="mailto:business@amecc.com.vn">business@amecc.com.vn</a> · <a href="mailto:info@amecc.com.vn">info@amecc.com.vn</a></span></div>
+        </div>
+        <div class="units" id="units"></div>
+      </div>
+      <form class="panel rv" id="f">
+        <h3 class="h3">Yêu cầu báo giá</h3>
+        <div class="r2"><div><label for="fn">Họ và tên</label><input id="fn" required autocomplete="name"></div><div><label for="fc">Công ty</label><input id="fc" autocomplete="organization"></div></div>
+        <div class="r2"><div><label for="fe">Email</label><input id="fe" type="email" required autocomplete="email"></div><div><label for="fp">Điện thoại</label><input id="fp" type="tel" autocomplete="tel"></div></div>
+        <label for="fs">Hạng mục quan tâm</label><select id="fs"></select>
+        <label for="fm">Nội dung</label><textarea id="fm" placeholder="Mô tả ngắn yêu cầu, khối lượng, tiến độ…"></textarea>
+        <div style="display:flex;align-items:center;gap:16px;margin-top:20px;flex-wrap:wrap"><button class="btn" type="submit">Gửi yêu cầu</button><button class="uvg" type="button" aria-label="Liên hệ" data-go="lienhe"></button></div>
+        <div class="ok" id="ok">Bản chạy thử: biểu mẫu chưa gửi đi đâu. Khi chạy thật, yêu cầu sẽ về hộp thư bộ phận kinh doanh.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="sheet foot" id="foot">
+  <div class="in">
+    <div class="g" id="fg"></div>
+    <div class="bt"><span>© 2026 Công ty Cổ phần Cơ khí Xây dựng AMECC · Bản chạy thử, chưa phải website chính thức</span><span>Nội dung lấy từ amecc.com.vn ngày 02/12/2026</span></div>
+    <div class="wm mono">Thiết kế và dựng mẫu · Nguyễn Thế Dương</div>
+  </div>
+</footer>
+</main>
+
+<div class="ov cmd" id="ask" role="dialog" aria-label="Hỏi AMECC">
+  <div class="box">
+    <div class="q"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input id="askIn" type="text" placeholder="Tìm sản phẩm, dự án, tin tức, liên hệ…" autocomplete="off" aria-label="Hỏi AMECC"><button type="button" data-close>Esc</button></div>
+    <div class="res" id="res"></div>
+    <div class="ft"><span><kbd>↑</kbd><kbd>↓</kbd>chọn</span><span><kbd>Enter</kbd>mở</span><span><kbd>Esc</kbd>đóng</span><span style="margin-left:auto">Bản chạy thử, chưa nối trợ lý trả lời tự do</span></div>
+  </div>
+</div>
+<div class="ov mega" id="mega" role="dialog" aria-label="Menu đầy đủ"><button class="x" type="button" data-close>Đóng</button><div class="in2" id="megaIn"></div></div>
+
+<script>window.IM={"sp_hex": "img/sp_hex.webp", "sp_steel": "img/sp_steel.webp", "pj_sirdarya": "img/pj_sirdarya.webp", "pj_camau": "img/pj_camau.webp", "pj_cualuc3": "img/pj_cualuc3.webp", "pj_phuocthai": "img/pj_phuocthai.webp", "sp_tank": "img/sp_tank.webp", "pj_rlpp": "img/pj_rlpp.webp", "pj_ennergas": "img/pj_ennergas.webp", "nw_60": "img/nw_60.webp", "pj_br": "img/pj_br.webp", "pj_scrubber": "img/pj_scrubber.webp", "pj_blackpoint": "img/pj_blackpoint.webp", "module": "img/module.webp", "pj_cualuc1": "img/pj_cualuc1.webp", "logo": "img/logo.png", "hero": "img/hero.webp", "sp_piping": "img/sp_piping.webp", "nw_ship3": "img/nw_ship3.webp", "pj_dubal": "img/pj_dubal.webp", "pj_pealson": "img/pj_pealson.webp", "sp_vessel": "img/sp_vessel.webp", "pj_kirchner": "img/pj_kirchner.webp", "pj_dungquat": "img/pj_dungquat.webp", "pj_aldur": "img/pj_aldur.webp", "sp_skid": "img/sp_skid.webp", "thermal": "img/thermal.webp", "pj_bilfinger": "img/pj_bilfinger.webp", "pj_sarawak": "img/pj_sarawak.webp", "pj_batangas": "img/pj_batangas.webp", "pj_hamon": "img/pj_hamon.webp", "pj_caurao": "img/pj_caurao.webp", "nw_vrt": "img/nw_vrt.webp", "sp_modul": "img/sp_modul.webp", "tgd": "img/tgd.webp", "nw_final": "img/nw_final.webp", "sp_hrsg": "img/sp_hrsg.webp", "pj_longson": "img/pj_longson.webp"}</script>
+<script src="js/gsap.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+(function(){
+var OLD='https://amecc.com.vn';
+var PRODUCTS=[
+ {k:'hrsg',n:'HRSG',d:'AMECC có nhiều kinh nghiệm mua sắm, gia công bộ phận không áp lực của thiết bị thu hồi nhiệt. Sản phẩm đã được xuất khẩu sang nhiều nước trên thế giới.',u:'/thu-vien-amecc/hrsgvie-n2541.html'},
+ {k:'hex',n:'Thiết bị trao đổi nhiệt',d:'AMECC là một trong những đơn vị hàng đầu ở Việt Nam về gia công chế tạo thiết bị Heater, có thể gia công rời thành từng cụm chi tiết hoặc thành một khối hoàn chỉnh để giao hàng.',u:'/thu-vien-amecc/heatexchangervi-n2543.html'},
+ {k:'tank',n:'Bồn bể',d:'Nhiều năm kinh nghiệm mua sắm, thiết kế, chế tạo và lắp đặt bồn chứa theo tiêu chuẩn API cho các nhà máy nhiệt điện, hóa chất, lọc dầu.',u:'/thu-vien-amecc/bonbe-n2544.html'},
+ {k:'vessel',n:'Thiết bị áp lực',d:'AMECC đủ điều kiện chế tạo bình áp lực theo tiêu chuẩn ASME Section VIII Division 1, nhiều kinh nghiệm chế tạo Skid và Pressure vessel cho khách hàng nước ngoài.',u:'/thu-vien-amecc/thietbiapluc-n2547.html'},
+ {k:'modul',n:'Modularization',d:'Gia công chế tạo và lắp đặt module.',u:'/ameccs-library/modularization-n2552.html'},
+ {k:'skid',n:'Skid',d:'Chế tạo cụm Skid cho khách hàng nước ngoài, cùng dòng với thiết bị áp lực theo tiêu chuẩn ASME.',u:'/ameccs-library/skid-n2548.html'},
+ {k:'piping',n:'Piping',d:'Năng lực về đường ống, ống khói và kết cấu dạng ống: chế tạo đường ống nước làm mát (CWP), ống áp lực, kết cấu ống khói, ống than nghiền xuất khẩu, chế tạo và lắp đặt hệ thống đường ống.',u:'/ameccs-library/piping-n2549.html'},
+ {k:'steel',n:'Kết cấu thép',d:'Kết cấu thép nhà tuabin, tháp chuyển tiếp, băng tải, cầu thép, cột điện, cầu trục, đường ống khói gió; chế tạo để xuất khẩu và lắp dựng tại công trình.',u:'/ameccs-library/steelstructure-n2550.html'}
+];
+var FIELDS=[
+ ['Năng lực thiết kế','Ứng dụng các phần mềm tiên tiến vào công tác thiết kế theo các tiêu chuẩn Mỹ, Nhật, châu Âu, Úc, Việt Nam và theo tiêu chuẩn yêu cầu của khách hàng.'],
+ ['Gia công chế tạo','Dây chuyền máy móc, thiết bị hiện đại, bảo đảm sản xuất an toàn, đáp ứng tiêu chuẩn kỹ thuật, chất lượng và kịp tiến độ với năng suất cao.'],
+ ['Mạ kẽm nhúng nóng','Dây chuyền mạ kẽm nhúng nóng ngay sau gia công, góp phần giảm giá thành và tăng tính cạnh tranh của sản phẩm.'],
+ ['Đóng tàu','Lắp ráp, gia công và sửa chữa khung xương, lắp ráp thiết bị vỏ, lắp đặt thiết bị boong cho các loại tàu nhỏ và vừa.'],
+ ['Xây dựng và lắp đặt','Nhà máy nhiệt điện, thủy điện, xi măng, phân đạm, lọc dầu, hóa chất, sản xuất thép, xử lý nước, công trình thủy lợi, hàng hải và dân dụng.'],
+ ['Thi công xây dựng cầu đường','Đổi mới công nghệ, trang thiết bị thi công và dây chuyền cung ứng bê tông nhựa nóng.'],
+ ['Tổng thầu, nhà thầu thi công xây lắp','Tham gia nhiều dự án lớn với vai trò tổng thầu, nhà thầu EPC các dự án dân dụng và công nghiệp.']
+];
+var PROJECTS=[
+ {k:'rlpp',n:'Ras Laffan Petrochemicals (RLPP)',g:'module',ty:'Module',kv:['4.650 tấn','Samsung E&A','2024'],d:'Một trong những dự án trọng điểm của AMECC năm 2024. Dạng sản phẩm: module hóa và tự động.',u:'/du-an-ras-laffan-petrochemicals-rlpp-d49.html'},
+ {k:'batangas',n:'Batangas HRSG',g:'module',ty:'HRSG',kv:['3.600 tấn','3 units','VOGT Power International'],d:'Gia công chế tạo 3 units HRSG, mỗi unit nặng 1.200 tấn, vận chuyển và lắp đặt tại Batangas, Philippines.',u:'/batangas-hrsg-d47.html'},
+ {k:'aldur',n:'Aldur giai đoạn II',g:'module',ty:'HRSG',kv:['3.732 tấn','BHI Korea','2020'],d:'Một trong những dự án trọng điểm của AMECC năm 2020.',u:'/du-an-aldur-giai-doan-ii-d21.html'},
+ {k:'blackpoint',n:'Black Point',g:'module',ty:'HRSG',kv:['1.520 tấn','BHI Korea','2021'],d:'Một trong những dự án trọng điểm của AMECC năm 2021.',u:'/du-an-black-point-d32.html'},
+ {k:'cualuc1',n:'Cầu Cửa Lục 1',g:'steel',ty:'Cầu thép',kv:['970 tấn'],d:'Kết cấu thép cầu tại Quảng Ninh.',u:'/cau-cua-luc--d22.html'},
+ {k:'cualuc3',n:'Cầu Cửa Lục 3',g:'steel',ty:'Cầu thép',kv:['516 tấn','2021'],d:'Một trong những dự án trọng điểm của AMECC năm 2021.',u:'/du-an-cau-cua-luc-3--d23.html'},
+ {k:'caurao',n:'Cầu Rào 1',g:'steel',ty:'Cầu thép',kv:['1.184 tấn','MECO'],d:'Kết cấu thép cầu tại Hải Phòng.',u:'/du-an-cau-rao-1-d20.html'},
+ {k:'camau',n:'NPK Đạm Cà Mau',g:'plant',ty:'EPC',kv:['300.000 tấn/năm','Gói thầu số 5'],d:'Liên danh CECO và AMECC thực hiện gói thầu EPC thuộc dự án sản xuất phân bón phức hợp từ Urea nóng chảy.',u:'/du-an-2-d2.html'},
+ {k:'dungquat',n:'Sửa chữa bảo dưỡng Lọc dầu Dung Quất',g:'plant',ty:'Bảo dưỡng',kv:['Unit 15','Trên 250 thợ lành nghề'],d:'Thực hiện hạng mục cơ khí Unit 15, khu vực cracking dầu mỏ, gồm các tháp cracking, thiết bị van, giãn nở.',u:'/sua-chua-bao-duong-lan-iii-nha-may-loc-dau-dung-quat-d13.html'},
+ {k:'longson',n:'Lọc dầu Long Sơn',g:'plant',ty:'Lọc hóa dầu',kv:[],d:'Dự án lọc hóa dầu Long Sơn.',u:'/du-an-hoa-dau-long-son-d12.html'},
+ {k:'scrubber',n:'Thiết bị lọc khí thải Bilfinger',g:'equip',ty:'Thiết bị',kv:['12 bộ scrubber','Đường kính 3,9 m'],d:'Gia công chế tạo thiết bị lọc khí thải để xuất khẩu sang Đức.',u:'/du-an-3-d3.html'},
+ {k:'br',n:'Thiết bị trao đổi nhiệt cho dự án B&R',g:'equip',ty:'Thiết bị',kv:['Brembana & Rolle'],d:'Chế tạo thiết bị trao đổi nhiệt, một trong những sản phẩm mũi nhọn và truyền thống của AMECC.',u:'/du-an-4-d4.html'},
+ {k:'sirdarya',n:'Sirdarya Uzbekistan',g:'equip',ty:'Thiết bị',kv:['230 tấn','Mitsubishi Power'],d:'Dạng sản phẩm: thiết bị.',u:'/du-an-sirdarya-uzbekistan-d29.html'},
+ {k:'kirchner',n:'PHD PJT Kirchner',g:'equip',ty:'Fire Heater',kv:['17 tấn','Kirchner','2021'],d:'Một trong những dự án trọng điểm của AMECC năm 2021.',u:'/du-an-phd-pjt-kirchner-d33.html'},
+ {k:'ennergas',n:'Ennergas',g:'equip',ty:'Thiết bị',kv:['30 tấn','Ennergas'],d:'Chế tạo cụm thiết bị.',u:'/du-an-ennergas-d25.html'},
+ {k:'pealson',n:'Pealson Shipyard (Bedplate)',g:'steel',ty:'Frame',kv:['226 tấn','Pealson Shipyard','2021'],d:'Một trong những dự án trọng điểm của AMECC năm 2021.',u:'/du-an-pealson-shipyard-bedplate-d31.html'},
+ {k:'hamon',n:'Hamon Research Cottrell Inc',g:'steel',ty:'Kết cấu thép',kv:['143 tấn','Hamon'],d:'Dạng sản phẩm: kết cấu thép.',u:'/du-an-hamon-research-cottrell-inc-d30.html'},
+ {k:'sarawak',n:'Sarawak',g:'steel',ty:'Kết cấu thép',kv:['226 tấn','Samsung'],d:'Dạng sản phẩm: kết cấu thép.',u:'/du-an-sarawak-d27.html'},
+ {k:'bilfinger',n:'Bilfinger',g:'equip',ty:'Thiết bị',kv:[],d:'Hình ảnh dự án Bilfinger.',u:'/du-an-bilfinger-d28.html'},
+ {k:'dubal',n:'Dubal',g:'steel',ty:'Kết cấu thép',kv:[],d:'Hình ảnh dự án Dubal.',u:'/du-an-dubal-d26.html'},
+ {k:'phuocthai',n:'Nhà máy điện mặt trời Phước Thái 1',g:'plant',ty:'Năng lượng',kv:['200 MW','EVN'],d:'Dự án do EVN đầu tư, gồm 3 nhà máy với tổng công suất 200 MW.',u:'/du-an-5-d5.html'}
+];
+var GROUPS=[['all','Tất cả'],['module','Module & HRSG'],['steel','Kết cấu thép & Cầu'],['equip','Thiết bị'],['plant','Nhà máy, EPC, bảo dưỡng']];
+var NEWS=[
+ {d:'01/12/2026',t:'Lễ Final Load-out dự án Phoenix Biorefinery: AMECC tiễn đợt module cuối cùng lên đường',s:'Sáng 30/11/2026, tại khu vực GMC, KCN Nam Đình Vũ (Hải Phòng), AMECC cùng Samsung E&A và Pengerang Biorefinery Sdn. Bhd. tổ chức Lễ Load-out Module, đánh dấu đợt xuất module cuối cùng của dự án.',i:'final',u:'/gia-cong-che-tao/amecc-le-final-load-out-du-an-phoenix-biorefinery-n3443.html'},
+ {d:'20/11/2026',t:'AMECC hoàn thành Module 3rd Load Out, Shipment #3 dự án Phoenix Biorefinery',i:'ship3',u:'/gia-cong-che-tao/amecc-hoan-thanh-module-3rd-load-out-shipment-3-du-an-phoenix-biorefinery-n3442.html'},
+ {d:'09/10/2026',t:'AMECC tại VRT&CON 2026: Kết nối công nghệ, mở rộng hợp tác',i:'vrt',u:'/hop-tac--dau-tu/amecc-tai-vrt-con-2026-ket-noi-cong-nghe-mo-rong-hop-tac-n3429.html'},
+ {d:'03/10/2026',t:'Khép lại 60 ngày đêm cao điểm, tiếp thêm động lực cho hành trình bứt phá',i:'60',u:'/tin-tuc-amecc-l70106.html'},
+ {d:'07/11/2026',t:'AMECC phối hợp Công an xã An Quang đào tạo kỹ năng lái xe mô tô, xe gắn máy an toàn',u:'/hoat-dong/amecc-phoi-hop-cong-an-xa-an-quang-dao-tao-ky-nang-lai-xe-an-toan-n3440.html'},
+ {d:'04/11/2026',t:'Tháng 11: AMECC phát động thi đua đạt mục tiêu sản lượng sản xuất 6.000 tấn/tháng',u:'/hoat-dong/amecc-phat-dong-thi-dua-san-luong-6000-tan-thang-n3435.html'},
+ {d:'30/10/2026',t:'Đào tạo hội nhập và an toàn cho CBCNV mới: những bước chân đầu tiên cùng AMECC',u:'/tin-tuc-amecc/dao-tao-hoi-nhap-va-an-toan-cho-cbcnv-moi-amecc-n3434.html'},
+ {d:'21/10/2026',t:'Lễ First Cut dự án HRSG NPP – TZAFIT',u:'/gia-cong-che-tao/le-first-cut-du-an-hrsg-npp-tzafit-amecc-bhi-n3432.html'}
+];
+var JOBS=[['Kỹ sư QA/QC','13/08/2026'],['Chuyên viên pháp chế & kiểm soát nội bộ','29/07/2026'],['Nhân viên y tế','02/06/2026'],['Nhân viên kho','02/06/2026']];
+var IR=[['Điều lệ công ty','/dieu-le-cong-ty-l70097.html'],['Quy chế quản trị nội bộ','/quy-che-quan-tri-noi-bo-cong-ty-l70168.html'],['Báo cáo thường niên','/bao-cao-thuong-nien--l70169.html'],['Báo cáo tài chính','/bao-cao-tai-chinh-l70093.html'],['Công bố thông tin','/cong-bo-thong-tin-l70094.html'],['Nghị quyết HĐQT','/dai-hoi-co-dong-l70092.html'],['Giao dịch cổ phiếu CĐ lớn, nội bộ','/bao-cao-giao-dich-co-phieu-cd-lon-noi-bo-l70170.html'],['Tất cả mục cổ đông','/quan-he-co-dong-l70087.html']];
+var PARTNERS=['Samsung','BHI','Hyundai','Sankyu','Marubeni','Kirchner','EVN','PVN','VOGT Power','Mitsubishi','Bilfinger','Hamon','Zeeco','Wood','Vicem','Nooter','Kobelco'];
+var UNITS=[['Công ty Cổ phần AMECC GT','Km 35, Quốc lộ 10, xã An Quang, TP. Hải Phòng','0225 3572879','https://ameccgt.com/'],['Công ty Cổ phần Trung tâm Module Toàn Cầu','Lô đất KB2-01, Khu phi thuế quan và KCN Nam Đình Vũ (Khu 1), KKT Đình Vũ - Cát Hải, phường Đông Hải, TP. Hải Phòng','0225.8832286','https://www.gmcjsc.vn'],['Công ty Cổ phần Thương mại AMECC','Km 35, Quốc lộ 10, xã An Quang, TP. Hải Phòng','(+84) 225 3902889','https://amecc-trading.com.vn/'],['Văn phòng đại diện tại TP. Hồ Chí Minh','Phường 3, quận Bình Thạnh, TP. Hồ Chí Minh','0904 458868','']];
+var MENU=[['Giới thiệu',[['Giới thiệu chung','gioithieu'],['Thư ngỏ','thungo'],['Hành trình phát triển','hanhtrinh'],['Hệ thống quản lý chất lượng','chatluong'],['An toàn, sức khỏe và môi trường','chatluong'],['Hồ sơ năng lực','gioithieu']]],['Sản phẩm & Dịch vụ',PRODUCTS.map(function(p){return [p.n,'sanpham',p.k]})],['Dự án',[['Tất cả dự án','duan'],['Module & HRSG','duan','module'],['Kết cấu thép & Cầu','duan','steel'],['Thiết bị','duan','equip'],['Nhà máy, EPC, bảo dưỡng','duan','plant']]],['Tin tức & Tuyển dụng',[['Tin tức AMECC','tintuc'],['Chính sách tuyển dụng','tuyendung'],['Thông báo tuyển dụng','tuyendung'],['Quan hệ cổ đông','codong'],['Đối tác khách hàng','lienhe'],['Liên hệ','lienhe']]]];
+
+var MILES=[
+ ['2008','01/02/2008','Thành lập Công ty Cổ phần LISEMCO 2','Tiền thân của AMECC ngày nay.'],
+ ['2016','25/04/2016','Đổi tên thành AMECC JSC','Mang tên Công ty Cổ phần Cơ khí Xây dựng AMECC.'],
+ ['2017','06/02/2017','Cổ phiếu AMS giao dịch trên UPCoM','Mã chứng khoán AMS của AMECC bắt đầu giao dịch trên thị trường UPCoM.'],
+ ['2018','14/12/2018','Sankyu trở thành đối tác chiến lược','Sankyu Inc. (Nhật Bản) là đối tác chiến lược của AMECC từ ngày 14/12/2018.'],
+ ['2024','26/01/2024','Khánh thành Trung tâm Module Toàn Cầu','Nhà máy GMC tại KCN Nam Đình Vũ, Hải Phòng. Cùng năm, AMECC thực hiện 4.650 tấn module cho dự án RLPP.'],
+ ['2026','30/11/2026','Final Load-out dự án Phoenix Biorefinery','Đợt module cuối cùng của dự án rời khu vực GMC, KCN Nam Đình Vũ.']
+];
+var CERTS=['ISO 9001:2015','ASME','NBBI','AISC','CWB','EN 1090','CE'];
+function $(s){return document.querySelector(s)}
+function $$(s){return [].slice.call(document.querySelectorAll(s))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+function p2(n){return (n<10?'0':'')+n}
+var EXT=' target="_blank" rel="noopener"';
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,TOUCH=matchMedia('(pointer: coarse)').matches;
+
+/* ảnh nhúng thẳng trong trang để chạy được trong ứng dụng điện thoại */
+var IM=window.IM||{};
+$$('img[data-im]').forEach(function(i){i.src=IM[i.getAttribute('data-im')]||''});
+var fbk=$('.fallback');if(fbk&&IM.module)fbk.style.backgroundImage='linear-gradient(90deg,rgba(4,8,19,.96) 0%,rgba(4,8,19,.7) 50%,rgba(4,8,19,.5) 100%),url('+IM.module+')';
+
+/* dựng nội dung từ dữ liệu */
+FIELDS.forEach(function(f,i){$('#acc').insertAdjacentHTML('beforeend','<button type="button" class="'+(i===0?'open':'')+'"><i class="mono">'+p2(i+1)+'</i>'+esc(f[0])+'</button><div class="pn"><p>'+esc(f[1])+'</p></div>')});
+$$('#acc button').forEach(function(b){b.addEventListener('click',function(){var was=b.classList.contains('open');$$('#acc button').forEach(function(o){o.classList.remove('open');o.nextElementSibling.style.maxHeight='0px'});if(!was){b.classList.add('open');b.nextElementSibling.style.maxHeight=b.nextElementSibling.scrollHeight+'px'}})});
+PRODUCTS.forEach(function(p,i){$('#plist').insertAdjacentHTML('beforeend','<button type="button" role="tab" data-k="'+p.k+'"><i class="mono">'+p2(i+1)+'</i>'+esc(p.n)+'</button>');$('#pview').insertAdjacentHTML('afterbegin','<img data-k="'+p.k+'" src="'+IM['sp_'+p.k]+'" alt="'+esc(p.n)+'" loading="lazy">');$('#fs').insertAdjacentHTML('beforeend','<option>'+esc(p.n)+'</option>')});
+['Xây dựng, lắp đặt','Sửa chữa, bảo dưỡng'].forEach(function(o){$('#fs').insertAdjacentHTML('beforeend','<option>'+o+'</option>')});
+var curP=0;
+function pick(k){var ix=-1;PRODUCTS.forEach(function(x,i){if(x.k===k)ix=i});if(ix<0)return;curP=ix;var p=PRODUCTS[ix];$$('#plist button').forEach(function(b){var on=b.dataset.k===k;b.classList.toggle('act',on);b.setAttribute('aria-selected',on?'true':'false');if(on&&innerWidth<1000)b.parentNode.scrollTo({left:b.offsetLeft-20,behavior:'smooth'})});$$('#pview img').forEach(function(im){im.classList.toggle('on',im.dataset.k===k)});$('#pname').textContent=p.n;$('#pdesc').textContent=p.d;$('#plink').href=OLD+p.u;$('#pcount').textContent=p2(ix+1)+' / '+p2(PRODUCTS.length)}
+$$('#plist button').forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.k)})});
+$('#pprev').addEventListener('click',function(){pick(PRODUCTS[(curP+PRODUCTS.length-1)%PRODUCTS.length].k)});
+$('#pnext').addEventListener('click',function(){pick(PRODUCTS[(curP+1)%PRODUCTS.length].k)});
+pick('hrsg');
+var showAll=false,curG='all';
+function drawP(){var list=PROJECTS.filter(function(p){return curG==='all'||p.g===curG});var lim=(showAll||curG!=='all')?99:(innerWidth<1000?6:9);$('#pgrid').innerHTML=list.slice(0,lim).map(function(p,i){return '<a class="pj spot" id="pj-'+p.k+'" style="animation-delay:'+(Math.min(i,9)*.06).toFixed(2)+'s" href="'+OLD+p.u+'"'+EXT+'><div class="ph"><img src="'+IM['pj_'+p.k]+'" alt="'+esc(p.n)+'" loading="lazy"></div><div class="bd"><span class="ty mono">'+esc(p.ty)+'</span><b>'+esc(p.n)+'</b><p>'+esc(p.d)+'</p><div class="kv">'+p.kv.map(function(v){return '<span>'+esc(v)+'</span>'}).join('')+'</div></div></a>'}).join('');$('#moreBtn').parentNode.style.display=(list.length>lim)?'flex':'none';$('#moreBtn').textContent='Xem tất cả '+list.length+' dự án'}
+GROUPS.forEach(function(g){var n=PROJECTS.filter(function(p){return g[0]==='all'||p.g===g[0]}).length;$('#chips').insertAdjacentHTML('beforeend','<button type="button" data-g="'+g[0]+'">'+g[1]+'<sup>'+p2(n)+'</sup></button>')});
+function setG(g){curG=g;$$('#chips button').forEach(function(b){b.classList.toggle('act',b.dataset.g===g)});drawP()}
+$$('#chips button').forEach(function(b){b.addEventListener('click',function(){setG(b.dataset.g)})});
+$('#moreBtn').addEventListener('click',function(){showAll=true;drawP()});
+$('#certs').innerHTML=CERTS.map(function(c,i){return '<span'+(i===0?' style="grid-column:span 2"':'')+'><small class="mono">'+p2(i+1)+'</small>'+c+'</span>'}).join('');
+var n0=NEWS[0];$('#nmain').href=OLD+n0.u;$('#nmain').innerHTML='<div class="frame fx"><img src="'+IM['nw_'+n0.i]+'" alt=""></div><div class="bd"><span class="dt mono">'+n0.d+'</span><b>'+esc(n0.t)+'</b><p>'+esc(n0.s)+'</p></div>';
+NEWS.slice(1).forEach(function(n){$('#nlist').insertAdjacentHTML('beforeend','<a class="nit'+(n.i?' im':'')+'" href="'+OLD+n.u+'"'+EXT+'><span class="dt mono">'+n.d+'</span><b>'+esc(n.t)+'</b>'+(n.i?'<img src="'+IM['nw_'+n.i]+'" alt="" loading="lazy">':'')+'</a>')});
+JOBS.forEach(function(j){$('#jobs').insertAdjacentHTML('beforeend','<a href="'+OLD+'/thong-bao-tuyen-dung-l70099.html"'+EXT+'><span>'+esc(j[0])+'</span><small class="mono">'+j[1]+'</small></a>')});
+IR.forEach(function(r){$('#ir').insertAdjacentHTML('beforeend','<a class="ar" href="'+OLD+r[1]+'"'+EXT+'>'+esc(r[0])+'</a>')});
+$('#mq').innerHTML=PARTNERS.concat(PARTNERS).map(function(p){return '<span>'+esc(p)+'</span>'}).join('');
+UNITS.forEach(function(u){$('#units').insertAdjacentHTML('beforeend','<div class="unit"><b>'+esc(u[0])+'</b>'+esc(u[1])+'<br>Tel: '+esc(u[2])+(u[3]?'<br><a href="'+u[3]+'"'+EXT+'>'+u[3].replace(/^https?:\/\//,'').replace(/\/$/,'')+'</a>':'')+'</div>')});
+$('#megaIn').innerHTML=MENU.map(function(m){return '<div><h4>'+esc(m[0])+'</h4>'+m[1].map(function(a){return '<a href="#'+a[1]+'" data-go="'+a[1]+'"'+(a[2]?' data-x="'+a[2]+'"':'')+'>'+esc(a[0])+'</a>'}).join('')+'</div>'}).join('');
+$('#fg').innerHTML='<div><img src="'+IM.logo+'" alt="AMECC" style="height:52px;background:#fff;border-radius:10px;padding:6px 10px;margin-bottom:14px"><p>Km 35, Quốc lộ 10, xã An Quang, TP. Hải Phòng<br>Tel: (+84) 2253.922786 · Fax: (+84) 2253.922783</p></div>'+MENU.map(function(m){return '<div><h5>'+esc(m[0])+'</h5>'+m[1].slice(0,6).map(function(a){return '<a href="#'+a[1]+'" data-go="'+a[1]+'"'+(a[2]?' data-x="'+a[2]+'"':'')+'>'+esc(a[0])+'</a>'}).join('')+'</div>'}).join('');
+MILES.forEach(function(m){$('#tlTrack').insertAdjacentHTML('beforeend','<div class="tl-item"><div class="yr">'+m[0]+'</div><div class="ax"><i></i></div><div class="bd"><span class="dt mono">'+m[1]+'</span><h3 class="h3">'+esc(m[2])+'</h3><p>'+esc(m[3])+'</p></div></div>')});
+$('#tlTrack').insertAdjacentHTML('beforeend','<div class="tl-end"><span class="dt mono">Tiếp theo</span><p>Các hoạt động và dự án mới được cập nhật trong mục Tin tức.</p><a class="btn ghost" href="#tintuc" data-go="tintuc">Xem tin tức</a></div>');$('#tlT').textContent=p2(MILES.length);
+var RAIL=[['Mở đầu','top'],['Giới thiệu','gioithieu'],['Hành trình','hanhtrinh'],['Sản phẩm','sanpham'],['Dự án','duan'],['Tin tức','tintuc'],['Liên hệ','lienhe']];
+$('#rail').innerHTML=RAIL.map(function(r,i){return '<button type="button" data-go="'+r[1]+'" aria-label="'+r[0]+'"><span>'+p2(i+1)+' · '+r[0]+'</span><i></i></button>'}).join('');
+
+/* cuộn mượt */
+var lenis=null;
+if(window.Lenis&&!RM&&!TOUCH){try{lenis=new Lenis({lerp:.085,wheelMultiplier:.95})}catch(e){lenis=null}}
+window.__lenis=lenis;
+
+/* bố cục các lớp xếp chồng */
+var SHEETS=$$('main>.sheet'),VH=innerHeight,MOBW=innerWidth<1000,hero=$('#hero'),tline=$('#hanhtrinh'),track=$('#tlTrack'),fill=$('#tlFill'),items=$$('.tl-item'),tlMax=0,tlNodes=[],ACT=.3;
+function tlMeasure(){if(MOBW){tline.style.height='';track.style.transform='';tlMax=0;return}
+ tlNodes=items.map(function(it){return it.offsetLeft});tlMax=Math.max(0,tlNodes[tlNodes.length-1]-innerWidth*ACT+40);tline.style.height=(VH+tlMax)+'px'}
+var tfx=$('#tlfx'),tctx=tfx.getContext('2d'),tsp=[],tW=0,tH=0,tInit=false,tPrev=0;
+function tsize(){var w=tfx.parentElement.clientWidth,h=tfx.parentElement.clientHeight,d=Math.min(window.devicePixelRatio||1,1.5);if(w===tW&&h===tH)return;tW=w;tH=h;tfx.width=Math.round(w*d);tfx.height=Math.round(h*d);tctx.setTransform(d,0,0,d,0,0)}
+function tburst(it){if(RM||!tInit)return;var a=it.querySelector('.ax i').getBoundingClientRect(),p=tfx.getBoundingClientRect(),x=a.left+a.width/2-p.left,y=a.top+a.height/2-p.top;for(var i=0;i<30;i++){var an=-Math.PI/2+(Math.random()-.5)*2.7,sp=110+Math.random()*470;tsp.push({x:x,y:y,px:x,py:y,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp,l:0,m:.45+Math.random()*.75})}}
+function tdraw(dt){if(!tsp.length){if(tfx._d){tctx.clearRect(0,0,tW,tH);tfx._d=false}return}tfx._d=true;tctx.clearRect(0,0,tW,tH);tctx.globalCompositeOperation='lighter';tctx.lineCap='round';for(var i=tsp.length-1;i>=0;i--){var p=tsp[i];p.l+=dt;if(p.l>p.m){tsp.splice(i,1);continue}p.px=p.x;p.py=p.y;p.vy+=1300*dt;p.vx*=1-.8*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;var r=1-p.l/p.m;tctx.strokeStyle=r>.65?'rgba(255,248,225,'+r.toFixed(2)+')':r>.3?'rgba(255,176,70,'+r.toFixed(2)+')':'rgba(240,90,40,'+r.toFixed(2)+')';tctx.lineWidth=1.6;tctx.beginPath();tctx.moveTo(p.px,p.py);tctx.lineTo(p.x,p.y);tctx.stroke();tctx.strokeStyle='rgba(255,150,60,'+(r*.16).toFixed(3)+')';tctx.lineWidth=5;tctx.stroke()}tctx.globalCompositeOperation='source-over'}
+function layout(){VH=innerHeight;MOBW=innerWidth<1000;tlMeasure();tsize();var y=0;SHEETS.forEach(function(s){var h=s.offsetHeight;s._top=y;s._h=h;s._a=(s===hero||s===tline)?1:.6;s.style.top=Math.min(0,Math.round(VH*s._a)-h)+'px';y+=h});tlLast=-1;hLast=-1}
+window.__AMX={top:function(id){return yOf(id)},sheets:SHEETS};
+var roT;if(window.ResizeObserver){var ro=new ResizeObserver(function(){clearTimeout(roT);roT=setTimeout(layout,80)});SHEETS.forEach(function(s){ro.observe(s)})}
+
+/* hiện dần */
+if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');if(e.target._fx)e.target._fx.classList.add('is-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});$$('.rv,.rvl').forEach(function(el){io.observe(el)});$$('.frame.fx').forEach(function(el){var p=el.parentElement;p._fx=el;io.observe(p)});
+ var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io2.disconnect();$$('.n').forEach(function(el){var o={v:0},to=+el.dataset.to;gsap.to(o,{v:to,duration:RM?0.01:2.6,ease:'power2.out',onUpdate:function(){el.textContent=Math.round(o.v).toLocaleString('vi-VN')}})})})},{threshold:.3});io2.observe($('#spec'))}
+else{$$('.rv,.rvl,.frame.fx').forEach(function(el){el.classList.add('is-in')});$$('.n').forEach(function(el){el.textContent=(+el.dataset.to).toLocaleString('vi-VN')})}
+
+/* ba mảng việc: thẻ mở rộng */
+$$('#svcs .svc').forEach(function(c){function on(){if(MOBW)return;$$('#svcs .svc').forEach(function(o){o.classList.toggle('act',o===c)})}c.addEventListener('pointerenter',on);c.addEventListener('focus',on)});
+
+/* cảnh mở đầu: dòng thời gian theo cuộn */
+var AM=window.AM=window.AM||{};AM.scan=0;AM.intro=0;AM.cam=0;AM.solid=0;AM.lab=1;AM.on=true;AM.mx=0;AM.my=0;
+var htl=gsap.timeline({paused:true,defaults:{ease:'none'}});
+htl.to(AM,{scan:1,duration:54},0)
+   .to(AM,{cam:1,duration:100},0)
+   .to('#hint',{autoAlpha:0,duration:4},1)
+   .to('#heroCopy',{autoAlpha:0,y:-40,duration:10,ease:'power2.in'},36)
+   .set('#msg2',{autoAlpha:1},48)
+   .fromTo('#msg2 .sl',{yPercent:120},{yPercent:0,duration:9,ease:'power3.out',stagger:2},48.5)
+   .fromTo('#msg2 .tag,#msg2 .lead',{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:8,ease:'power2.out'},50)
+   .to(AM,{solid:1,duration:16},50)
+   .to('#hud',{autoAlpha:0,duration:6},58)
+   .to(AM,{lab:0,duration:6},66)
+   .fromTo('#photo',{clipPath:'inset(50% 50% 50% 50% round 20px)'},{clipPath:'inset(0% 0% 0% 0% round 20px)',duration:22,ease:'power2.inOut'},68)
+   .fromTo('#photo img',{scale:1.3},{scale:1,duration:30,ease:'power1.out'},68)
+   .fromTo('#gl',{opacity:1},{opacity:.3,duration:18},70)
+   .fromTo('#photo .cap',{autoAlpha:0},{autoAlpha:1,duration:6},86)
+   .to({},{duration:2},98);
+gsap.to(AM,{intro:.3,duration:RM?0.01:3.4,ease:'power2.out',delay:.4});
+setTimeout(function(){hero.classList.add('go')},120);
+setTimeout(function(){if(!AM.ready)document.documentElement.classList.add('no3d')},7000);
+
+var hs=0,hLast=-1,scLast=-1,ts=0,tlLast=-1,navL=null,railL=null,curL=null,barL=-1,tlNL=-1;
+var hudN=$('#hudN'),hudB=$('#hudB'),navEl=$('#nav'),railEl=$('#rail'),barEl=$('#bar');
+var CH={hero:'top',nangluc:'top',gioithieu:'gioithieu',thungo:'gioithieu',hanhtrinh:'hanhtrinh',sanpham:'sanpham',duan:'duan',chatluong:'duan',tintuc:'tintuc',tuyendung:'tintuc',lienhe:'lienhe',foot:'lienhe'};
+var NV={gioithieu:'gioithieu',thungo:'gioithieu',hanhtrinh:'gioithieu',sanpham:'sanpham',duan:'duan',chatluong:'duan',tintuc:'tintuc',tuyendung:'tuyendung',lienhe:'lienhe',foot:'lienhe'};
+function frame(){
+ if(lenis)lenis.raf(performance.now());
+ var sy=window.scrollY||window.pageYOffset||0,k=(lenis||RM)?1:.16,i,s;
+ /* mở đầu */
+ var hp=clamp(sy/Math.max(1,hero._h-VH),0,1);hs+=(hp-hs)*k;if(Math.abs(hp-hs)<.0005)hs=hp;
+ if(hs!==hLast){htl.progress(hs);hLast=hs}
+ AM.on=sy<hero._h+20;
+ var sc=Math.max(AM.scan,AM.intro);if(sc!==scLast){var pc=Math.round(sc*100);hudN.textContent=(pc<10?'00':pc<100?'0':'')+pc+'%';hudB.style.transform='scaleX('+sc.toFixed(4)+')';scLast=sc}
+ sndFrame(sy,sc);
+ /* lớp sau phủ lên lớp trước */
+ for(i=0;i<SHEETS.length-1;i++){s=SHEETS[i];var av=VH*s._a,c=clamp((sy-(SHEETS[i+1]._top-av))/av,0,1)*.6;if(s._cv===undefined||Math.abs(c-s._cv)>.004){if(s._cv!==undefined&&s._cv<.02&&c>=.02&&c<.3)sfx('whoosh');s.style.setProperty('--cv',c.toFixed(3));s._cv=c}}
+ /* hành trình */
+ var on=0;
+ if(!MOBW){var tp=clamp((sy-tline._top)/Math.max(1,tline._h-VH),0,1);ts+=(tp-ts)*k;if(Math.abs(tp-ts)<.0005)ts=tp;
+  if(ts!==tlLast){var sh=ts*tlMax,head=sh+innerWidth*ACT;track.style.transform='translate3d('+(-sh).toFixed(1)+'px,0,0)';fill.style.width=head.toFixed(1)+'px';
+   for(i=0;i<items.length;i++){var a=tlNodes[i]<=head+2;if(a)on=i+1;if(items[i]._on!==a){items[i].classList.toggle('on',a);items[i]._on=a;if(a){tburst(items[i]);if(tInit)sfx('ting')}}}
+   if(on!==tlNL){$('#tlN').textContent=p2(Math.max(1,on));tlNL=on}tlLast=ts}}
+ else{var r=track.getBoundingClientRect();if(r.top<VH&&r.bottom>0){var hy=VH*.62-r.top-26,lh=r.height-64;fill.style.height=clamp(hy,0,lh).toFixed(0)+'px';for(i=0;i<items.length;i++){var a2=items[i].offsetTop+34<=hy+26;if(items[i]._on!==a2){items[i].classList.toggle('on',a2);items[i]._on=a2;if(a2){tburst(items[i]);if(tInit)sfx('ting')}}}}}
+ var nowT=performance.now(),dT=Math.min(.05,(nowT-(tPrev||nowT))/1000);tPrev=nowT;tdraw(dT);tInit=true;
+ /* menu, thanh chương, thanh dưới */
+ var at=SHEETS[0],mid=SHEETS[0];for(i=0;i<SHEETS.length;i++){var t=SHEETS[i]._top-sy;if(t<=52)at=SHEETS[i];if(t<=VH*.5)mid=SHEETS[i]}
+ var nl=at.classList.contains('lt'),rl=mid.classList.contains('lt');
+ if(nl!==navL){navEl.classList.toggle('on-light',nl);navL=nl}
+ if(rl!==railL){railEl.classList.toggle('on-light',rl);railL=rl}
+ if(mid.id!==curL){curL=mid.id;var ch=CH[curL]||'top',nv=NV[curL]||'';$$('#rail button').forEach(function(b){b.classList.toggle('act',b.dataset.go===ch)});$$('#dock button').forEach(function(b){b.classList.toggle('act',b.dataset.go===ch&&!b.classList.contains('cta'))});$$('.pill a').forEach(function(b){b.classList.toggle('cur',b.dataset.go===nv)})}
+ var max=document.documentElement.scrollHeight-VH,bp=max>0?sy/max:0;if(Math.abs(bp-barL)>.0005){barEl.style.transform='scaleX('+bp.toFixed(4)+')';barL=bp}
+}
+
+/* âm thanh: nhạc nền và hiệu ứng đều do mã tổng hợp tại chỗ, chỉ phát khi người xem bật */
+var SND={on:false,ctx:null,E:null,iv:0,k:0,next:0,D:8};
+var CHD=[
+ {b:73.42,n:[146.83,220,293.66,349.23],h:[[220,0,3.6],[293.66,4,3.6]]},
+ {b:58.27,n:[116.54,233.08,293.66,349.23],h:[[349.23,0,3.6],[293.66,4,3.6]]},
+ {b:87.31,n:[174.61,220,261.63,349.23],h:[[349.23,0,2.7],[440,3,4.6]]},
+ {b:65.41,n:[130.81,196,261.63,329.63],h:[[392,0,3.6],[329.63,4,3.8]]}
+];
+function sndBuild(ctx,dest){
+ var E={ctx:ctx},i,ch;
+ var comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.knee.value=18;comp.ratio.value=3;comp.attack.value=.008;comp.release.value=.3;
+ var master=ctx.createGain();master.gain.value=0;comp.connect(master);master.connect(dest);
+ var mus=ctx.createGain();mus.gain.value=1;mus.connect(comp);
+ var fx=ctx.createGain();fx.gain.value=1;fx.connect(comp);
+ var len=Math.floor(ctx.sampleRate*3.6),ir=ctx.createBuffer(2,len,ctx.sampleRate);
+ for(ch=0;ch<2;ch++){var d=ir.getChannelData(ch),lp=0;for(i=0;i<len;i++){var t=i/len,w=(Math.random()*2-1)*Math.pow(1-t,2.8);lp+=(w-lp)*(.55-.4*t);d[i]=lp*1.6}}
+ var rev=ctx.createConvolver();rev.buffer=ir;var revG=ctx.createGain();revG.gain.value=.5;rev.connect(revG);revG.connect(mus);
+ var nb=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),nd=nb.getChannelData(0);for(i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ var padF=ctx.createBiquadFilter();padF.type='lowpass';padF.frequency.value=900;padF.Q.value=.3;var padG=ctx.createGain();padG.gain.value=1;padF.connect(padG);padG.connect(mus);padG.connect(rev);
+ var brG=ctx.createGain();brG.gain.value=.8;brG.connect(mus);brG.connect(rev);
+ var drG=ctx.createGain();drG.gain.value=.8;drG.connect(mus);var drS=ctx.createGain();drS.gain.value=.5;drG.connect(drS);drS.connect(rev);
+ var bsF=ctx.createBiquadFilter();bsF.type='lowpass';bsF.frequency.value=240;bsF.connect(mus);
+ /* tiếng rì của mặt quét, chạy liên tục và chỉ mở khi đang cuộn trong cảnh mở đầu */
+ var hum=null,humG=ctx.createGain();humG.gain.value=0;var humF=ctx.createBiquadFilter();humF.type='bandpass';humF.frequency.value=260;humF.Q.value=1.4;humF.connect(humG);humG.connect(fx);humG.connect(rev);
+ if(ctx.createOscillator){hum=ctx.createOscillator();hum.type='sawtooth';hum.frequency.value=64;hum.connect(humF);hum.start()}
+ E.master=master;E.mus=mus;E.fx=fx;E.rev=rev;E.noise=nb;E.padF=padF;E.brG=brG;E.drG=drG;E.bsF=bsF;E.hum=hum;E.humG=humG;E.humF=humF;
+ E.setI=function(v,now){var t=ctx.currentTime;if(now){padF.frequency.value=480+1700*v;brG.gain.value=.25+.75*v;drG.gain.value=.12+.88*v}else{padF.frequency.setTargetAtTime(480+1700*v,t,.8);brG.gain.setTargetAtTime(.25+.75*v,t,.8);drG.gain.setTargetAtTime(.12+.88*v,t,.8)}};
+ return E}
+function sndVoice(E,type,f,det,t,dur,peak,atk,rel,dest){var c=E.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;o.detune.value=det;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+atk);g.gain.setValueAtTime(peak,t+Math.max(atk,dur));g.gain.linearRampToValueAtTime(0,t+Math.max(atk,dur)+rel);o.connect(g);g.connect(dest);o.start(t);o.stop(t+Math.max(atk,dur)+rel+.05);return g}
+function sndDrum(E,t,v){var c=E.ctx,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(118,t);o.frequency.exponentialRampToValueAtTime(41,t+.26);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.36*v,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+1.1);o.connect(g);g.connect(E.drG);o.start(t);o.stop(t+1.2);
+ var s=c.createBufferSource(),f=c.createBiquadFilter(),g2=c.createGain();s.buffer=E.noise;f.type='lowpass';f.frequency.value=320;g2.gain.setValueAtTime(.3*v,t);g2.gain.exponentialRampToValueAtTime(.001,t+.22);s.connect(f);f.connect(g2);g2.connect(E.drG);s.start(t,Math.random());s.stop(t+.3)}
+function sndChord(E,k,t){var C=CHD[k],D=SND.D,c=E.ctx;
+ C.n.forEach(function(f,i){sndVoice(E,'sawtooth',f,-8,t,D-1.4,.05,2.4,3,E.padF);sndVoice(E,'sawtooth',f,9,t,D-1.4,.05,2.6,3,E.padF);if(i>1)sndVoice(E,'triangle',f*2,3,t,D-2,.02,3,3,E.padF)});
+ sndVoice(E,'sine',C.b,0,t,D-.6,.085,.9,1.6,E.bsF);sndVoice(E,'triangle',C.b*2,0,t,D-.6,.06,1.2,1.6,E.bsF);
+ sndVoice(E,'sine',C.n[3]*2,0,t+1,D-3,.012,2.5,3,E.rev);
+ C.h.forEach(function(h){var t0=t+h[1],f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.Q.value=.9;f.frequency.setValueAtTime(320,t0);f.frequency.linearRampToValueAtTime(1500,t0+1.1);f.frequency.linearRampToValueAtTime(760,t0+h[2]);g.gain.value=1;f.connect(g);g.connect(E.brG);
+  sndVoice(E,'sawtooth',h[0],-5,t0,h[2],.085,.5,1.1,f);sndVoice(E,'sawtooth',h[0],6,t0,h[2],.085,.6,1.1,f);sndVoice(E,'sawtooth',h[0]/2,0,t0,h[2],.05,.6,1.1,f)});
+ sndDrum(E,t,1);sndDrum(E,t+4,.5);sndDrum(E,t+6.5,.3);sndDrum(E,t+7,.42);sndDrum(E,t+7.5,.6)}
+/* hiệu ứng */
+function sfxNoise(E,t,dur,type,f0,f1,q,peak,rv){var c=E.ctx,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=E.noise;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+Math.min(.02,dur*.3));g.gain.exponentialRampToValueAtTime(.0008,t+dur);s.connect(f);f.connect(g);g.connect(E.fx);if(rv)g.connect(E.rev);s.start(t,Math.random());s.stop(t+dur+.05)}
+function sfxWeld(E,t,v){sfxNoise(E,t,.26,'bandpass',5200,2600,1.2,.11*v,true);for(var i=0;i<5;i++)sfxNoise(E,t+.02+Math.random()*.3,.03+Math.random()*.04,'highpass',3000+Math.random()*3000,7000,.7,.07*v,false);
+ var c=E.ctx,o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.setValueAtTime(96,t);g.gain.setValueAtTime(.03*v,t);g.gain.exponentialRampToValueAtTime(.0008,t+.14);o.connect(g);g.connect(E.fx);o.start(t);o.stop(t+.16)}
+function sfxTing(E,t,v){var f0=1046.5*(Math.random()<.5?1:1.189);[1,2.76,5.4,8.93].forEach(function(m,i){sndVoiceX(E,f0*m,t,(.06/(i+1))*v,1.6/(i*.7+1))})}
+function sndVoiceX(E,f,t,peak,dec){var c=E.ctx,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+.004);g.gain.exponentialRampToValueAtTime(.0006,t+dec);o.connect(g);g.connect(E.fx);g.connect(E.rev);o.start(t);o.stop(t+dec+.05)}
+function sfxWhoosh(E,t){var c=E.ctx,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=E.noise;f.type='bandpass';f.Q.value=.9;f.frequency.setValueAtTime(260,t);f.frequency.exponentialRampToValueAtTime(2200,t+.55);f.frequency.exponentialRampToValueAtTime(420,t+1.2);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.075,t+.5);g.gain.exponentialRampToValueAtTime(.0008,t+1.25);s.connect(f);f.connect(g);g.connect(E.fx);g.connect(E.rev);s.start(t,Math.random());s.stop(t+1.3)}
+function sfxTick(E,t,f){sndVoiceX(E,f||1320,t,.03,.07)}
+var sfxLast={};
+function sfx(type,v){if(!SND.on||!SND.E)return;var E=SND.E,now=performance.now(),gap={weld:70,ting:120,whoosh:900,tick:60,open:200}[type]||0;if(sfxLast[type]&&now-sfxLast[type]<gap)return;sfxLast[type]=now;var t=E.ctx.currentTime+.01;
+ if(type==='weld')sfxWeld(E,t,v||1);else if(type==='ting')sfxTing(E,t,v||1);else if(type==='whoosh')sfxWhoosh(E,t);else if(type==='tick')sfxTick(E,t);else if(type==='open'){sfxTick(E,t,880);sfxTick(E,t+.07,1320)}}
+AM.sfx=sfx;
+function sndPump(){var E=SND.E;if(!E)return;while(SND.next<E.ctx.currentTime+1.4){sndChord(E,SND.k,SND.next);SND.next+=SND.D;SND.k=(SND.k+1)%CHD.length}}
+function sndToggle(){var b=$('#snd'),AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ if(!SND.on){if(!SND.ctx){SND.ctx=new AC();SND.E=sndBuild(SND.ctx,SND.ctx.destination);SND.next=SND.ctx.currentTime+.25;SND.E.setI(.5,true)}
+  SND.ctx.resume();SND.on=true;var t=SND.ctx.currentTime;SND.E.master.gain.cancelScheduledValues(t);SND.E.master.gain.setValueAtTime(SND.E.master.gain.value,t);SND.E.master.gain.linearRampToValueAtTime(.7,t+2.4);if(SND.next<t)SND.next=t+.2;sndPump();clearInterval(SND.iv);SND.iv=setInterval(sndPump,300)}
+ else{SND.on=false;var t2=SND.ctx.currentTime;SND.E.master.gain.cancelScheduledValues(t2);SND.E.master.gain.setValueAtTime(SND.E.master.gain.value,t2);SND.E.master.gain.linearRampToValueAtTime(0,t2+.7);clearInterval(SND.iv);setTimeout(function(){if(!SND.on&&SND.ctx)SND.ctx.suspend()},900)}
+ b.classList.toggle('on',SND.on);b.setAttribute('aria-pressed',SND.on?'true':'false');b.setAttribute('aria-label',SND.on?'Tắt âm thanh':'Bật âm thanh');b.style.animation='none'}
+$('#snd').addEventListener('click',function(e){e.stopPropagation();sndToggle()});
+document.addEventListener('visibilitychange',function(){if(!SND.ctx)return;if(document.hidden)SND.ctx.suspend();else if(SND.on)SND.ctx.resume()});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a,button')&&!e.target.closest('#snd'))sfx('tick')},true);
+var sndScPrev=0,sndI=-1;
+function sndFrame(sy,sc){if(!SND.on||!SND.E)return;var E=SND.E,t=E.ctx.currentTime,v=Math.abs(sc-sndScPrev);sndScPrev=sc;
+ var inHero=sy<hero._h,tg=inHero?Math.min(.05,v*9):0;E.humG.gain.setTargetAtTime(tg,t,.12);if(E.hum){E.hum.frequency.setTargetAtTime(58+150*sc,t,.2);E.humF.frequency.setTargetAtTime(220+900*sc,t,.2)}
+ var i=inHero?(.42+.58*clamp(sc*1.15,0,1)):.62;if(Math.abs(i-sndI)>.03){E.setI(i);sndI=i}
+ var mv=inHero?1:.6;if(SND._mv!==mv){E.mus.gain.setTargetAtTime(mv,t,1.2);SND._mv=mv}}
+window.__sndTest=function(sec){var OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,oc=new OC(2,44100*sec,44100),E=sndBuild(oc,oc.destination);E.master.gain.value=.7;E.setI(.9,true);var t=.2,k=0;while(t<sec-1){sndChord(E,k,t);t+=SND.D;k=(k+1)%4}
+ sfxWeld(E,3,1);sfxWeld(E,3.2,1);sfxTing(E,10,1);sfxWhoosh(E,14);sfxTick(E,18);
+ return oc.startRendering().then(function(buf){var L=buf.getChannelData(0),R=buf.getChannelData(1),pk=0,n=L.length,win=[],w=44100,i,j;for(i=0;i<n;i+=w){var s=0,m=Math.min(n,i+w);for(j=i;j<m;j++){var x=(L[j]+R[j])*.5;s+=x*x;var a=Math.abs(L[j]);if(a>pk)pk=a;a=Math.abs(R[j]);if(a>pk)pk=a}win.push(+(10*Math.log10(s/(m-i)+1e-12)).toFixed(1))}
+  var step=4,out=new Int16Array(Math.floor(n/step));for(i=0;i<out.length;i++){var y=(L[i*step]+R[i*step])*.5;out[i]=Math.max(-1,Math.min(1,y))*32767}
+  var u8=new Uint8Array(out.buffer),bin='';for(i=0;i<u8.length;i+=8192)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));
+  return {peak:+pk.toFixed(3),rmsDb:win,pcm:btoa(bin),sr:44100/step}})};
+
+/* điều hướng */
+function yOf(id){if(id==='top')return 0;var el=document.getElementById(id);if(!el)return null;var sh=el.closest('.sheet');if(!sh)return null;if(el===sh)return sh._top+2;return sh._top+(el.getBoundingClientRect().top-sh.getBoundingClientRect().top)-96}
+function scrollToY(y){y=Math.max(0,y);if(lenis)lenis.scrollTo(y,{duration:1.7,easing:function(t){return 1-Math.pow(1-t,4)},force:true});else window.scrollTo({top:y,behavior:RM?'auto':'smooth'})}
+function go(id,x,pj){closeAll();if(x){if(id==='sanpham')pick(x);if(id==='duan'){showAll=true;setG(x)}layout()}
+ var y=yOf(id);if(y===null)return;scrollToY(y);
+ if(pj)setTimeout(function(){layout();var c=document.getElementById('pj-'+pj);if(c){var sh=c.closest('.sheet');scrollToY(sh._top+(c.getBoundingClientRect().top-sh.getBoundingClientRect().top)-110)}},1500)}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-go],[data-open],[data-close]');if(!t)return;if(t.dataset.open!==undefined){e.preventDefault();openOv(t.dataset.open);return}if(t.hasAttribute('data-close')){closeAll();return}e.preventDefault();go(t.dataset.go,t.dataset.x)});
+function openOv(id){closeAll();$('#'+id).classList.add('open');sfx('open');if(lenis)lenis.stop();if(id==='ask'){$('#askIn').value='';search('');setTimeout(function(){$('#askIn').focus()},60)}}
+function closeAll(){$$('.ov').forEach(function(o){o.classList.remove('open')});if(lenis)lenis.start()}
+$$('.ov').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o)closeAll()})});
+
+/* bảng lệnh: Ctrl K */
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d')}
+var INDEX=[];
+PRODUCTS.forEach(function(p){INDEX.push({t:p.n,g:'Sản phẩm',c:'Sản phẩm',go:'sanpham',x:p.k,q:norm(p.n+' '+p.d)})});
+PROJECTS.forEach(function(p){INDEX.push({t:p.n,g:'Dự án',c:p.ty,go:'duan',x:p.g,pj:p.k,q:norm(p.n+' '+p.ty+' '+p.kv.join(' ')+' '+p.d)})});
+NEWS.forEach(function(n){INDEX.push({t:n.t,g:'Tin tức',c:n.d,href:OLD+n.u,q:norm(n.t)})});
+[['Giới thiệu chung, lịch sử công ty','gioithieu'],['Hành trình phát triển, các mốc thời gian','hanhtrinh'],['Thư ngỏ của Tổng Giám đốc','thungo'],['Chứng chỉ, hệ thống quản lý chất lượng ISO ASME','chatluong'],['Chính sách an toàn HSE','chatluong'],['Tuyển dụng, việc làm','tuyendung'],['Quan hệ cổ đông, báo cáo tài chính','codong'],['Liên hệ, địa chỉ, điện thoại, báo giá','lienhe'],['Đơn vị thành viên: AMECC GT, GMC, Thương mại AMECC','lienhe']].forEach(function(a){INDEX.push({t:a[0],g:'Mục của trang',c:'Mục',go:a[1],q:norm(a[0])})});
+var QUICK=[{t:'Năng lực',c:'Mục',go:'nangluc'},{t:'Sản phẩm & Dịch vụ',c:'Mục',go:'sanpham'},{t:'Dự án',c:'Mục',go:'duan'},{t:'Tin tức',c:'Mục',go:'tintuc'},{t:'Yêu cầu báo giá',c:'Mục',go:'lienhe'}];
+var ACTS=[{t:'Gọi (+84) 2253.922786',c:'Điện thoại',href:'tel:+842253922786',q:norm('goi dien thoai lien he')},{t:'Gửi email business@amecc.com.vn',c:'Email',href:'mailto:business@amecc.com.vn',q:norm('gui email thu lien he business')},{t:'Mở hồ sơ năng lực',c:'amecc.com.vn',href:OLD+'/ho-so-nang-luc/amecc---ho-so-nang-luc-n1756.html',q:norm('ho so nang luc profile')},{t:'Mở fanpage AMECC',c:'Facebook',href:'https://web.facebook.com/ameccjsc.com.vn',q:norm('fanpage facebook')}];
+var LIST=[],sel=0;
+function search(v){var q=norm(v.trim()),groups=[],ws=q.split(/\s+/);
+ function hit(it){return ws.every(function(w){return it.q.indexOf(w)>=0})}
+ if(!q){groups=[['Đi nhanh',QUICK],['Thao tác nhanh',ACTS]]}
+ else{var m=INDEX.filter(hit).slice(0,9),by={};m.forEach(function(it){(by[it.g]=by[it.g]||[]).push(it)});['Sản phẩm','Dự án','Tin tức','Mục của trang'].forEach(function(g){if(by[g])groups.push([g,by[g]])});var a=ACTS.filter(hit);if(a.length)groups.push(['Thao tác nhanh',a])}
+ LIST=[];var h='';groups.forEach(function(g){h+='<h6>'+g[0]+'</h6>';g[1].forEach(function(it){var i=LIST.length;LIST.push(it);h+=it.href?('<a data-i="'+i+'" href="'+it.href+'"'+EXT+'><span>'+esc(it.t)+'</span><small>'+esc(it.c)+'</small></a>'):('<button type="button" data-i="'+i+'"><span>'+esc(it.t)+'</span><small>'+esc(it.c)+'</small></button>')})});
+ if(q&&!LIST.length)h='<div class="none">Chưa thấy mục nào khớp. Anh chị thử từ khác hoặc mở menu đầy đủ.</div>';
+ $('#res').innerHTML=h;sel=0;mark()}
+function mark(){$$('#res [data-i]').forEach(function(el){var on=+el.dataset.i===sel;el.classList.toggle('sel',on);if(on&&el.scrollIntoView)el.scrollIntoView({block:'nearest'})})}
+$('#askIn').addEventListener('input',function(e){search(e.target.value)});
+$('#res').addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;var it=LIST[+b.dataset.i];if(it.href){closeAll();return}go(it.go,it.x,it.pj)});
+$('#res').addEventListener('pointermove',function(e){var b=e.target.closest('[data-i]');if(b&&+b.dataset.i!==sel){sel=+b.dataset.i;$$('#res [data-i]').forEach(function(el){el.classList.toggle('sel',+el.dataset.i===sel)})}});
+document.addEventListener('keydown',function(e){var open=$('#ask').classList.contains('open'),typing=/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
+ if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();if(open)closeAll();else openOv('ask');return}
+ if(e.key==='/'&&!typing&&!open){e.preventDefault();openOv('ask');return}
+ if(e.key==='Escape'){closeAll();return}
+ if(!open)return;
+ if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(LIST.length-1,sel+1);mark()}
+ else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);mark()}
+ else if(e.key==='Enter'){var el=$('#res [data-i="'+sel+'"]');if(el){e.preventDefault();el.click()}}});
+$('#f').addEventListener('submit',function(e){e.preventDefault();$('#ok').style.display='block'});
+
+/* đốm sáng theo con trỏ */
+document.addEventListener('pointermove',function(e){AM.mx=e.clientX/innerWidth*2-1;AM.my=e.clientY/innerHeight*2-1;var c=e.target.closest&&e.target.closest('.spot');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+$$('.svc,.panel,.acc').forEach(function(el){el.classList.add('spot')});
+
+setG('all');$('#acc .pn').style.maxHeight='240px';
+layout();gsap.ticker.add(frame);gsap.ticker.lagSmoothing(0);
+var rw=innerWidth;addEventListener('resize',function(){if(Math.abs(innerWidth-rw)<2&&innerWidth<1000)return;rw=innerWidth;layout()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+addEventListener('load',layout);
+
+})();
+</script>
+<script type="module" src="js/scene.js"></script>
+</body>
+</html>
