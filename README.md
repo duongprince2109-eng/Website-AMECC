@@ -4,6 +4,6 @@ Mẫu giao diện để trình duyệt nội bộ, chưa phải website chính t
 
 Thiết kế và dựng mẫu: Nguyễn Thế Dương.
 
-Ba hướng thiết kế: `/` (concept A), `/d/` (concept D), `/e/` (concept E); trang so sánh ở `/concepts/`.
+Năm hướng thiết kế: `/` (A), `/b/` (B), `/c/` (C), `/d/` (D), `/e/` (E); trang so sánh ở `/concepts/`.
 
 Thư viện: GSAP, Lenis, three.js (đã đóng gói trong `js/`). Font: Inter Tight, JetBrains Mono, Be Vietnam Pro, Barlow Condensed (SIL OFL).
