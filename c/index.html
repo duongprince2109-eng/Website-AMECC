@@ -437,6 +437,35 @@ html.rm .spt,html.rm .sph{min-height:0}html.rm .spt>div,html.rm .sph>div{positio
  .spn{font-size:70vw;top:30%}
  html.rm .spt,html.rm .sph{height:auto}html.rm .sph dl{display:block}
 }
+/* 25/12: tối ưu điện thoại */
+@media (max-width:700px){.chips button{min-height:42px}.pj select{min-height:40px;padding-top:8px;padding-bottom:8px}}
+/* bản xếp chồng cho điện thoại và màn hình thấp: mỗi dòng sản phẩm một khối, không ghim màn hình */
+.spm{display:none}
+html.stk .spec{height:auto}
+html.stk .sps{position:static;height:auto;overflow:visible;background:#fff}
+html.stk .sps:before,html.stk .spn,html.stk .sppb,html.stk .spg,html.stk.rm .spg{display:none}
+html.stk .spm{display:block;padding-top:76px}
+.spm article{padding:26px 0 30px;border-top:1px solid var(--line);scroll-margin-top:70px}
+.spm article:first-child{border-top:0;padding-top:18px}
+.spm figure{position:relative;margin:0 0 18px;aspect-ratio:16/10}
+.spm figure img{width:100%;height:100%;object-fit:cover;display:block;box-shadow:0 24px 40px -26px rgba(15,46,102,.55)}
+.spm .tk{position:absolute;width:14px;height:14px;border:1.5px solid var(--blue);pointer-events:none}
+.spm .tk.a{left:-7px;top:-7px;border-right:0;border-bottom:0}.spm .tk.d{right:-7px;bottom:-7px;border-left:0;border-top:0;border-color:var(--red)}
+html.stk .spm .spt,html.stk .spm .sph{height:auto;min-height:0}
+html.stk .spm .spt>div,html.stk .spm .sph>div{position:static;opacity:1;transform:none;pointer-events:auto}
+html.stk .spm .spt h1,html.stk .spm .spt h2{font-size:clamp(30px,8.4vw,40px);margin-top:6px}
+html.stk .spm .spt p{font-size:16px;line-height:1.6;margin-top:10px;max-width:none}
+html.stk .spm .sph{margin-top:20px}
+html.stk .spm .sph dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;margin-top:0}
+html.stk .spm .sph dl>div,html.stk .spm .sph dl>div:nth-child(n+3){display:grid;padding:12px 0;border-top:1px solid var(--line);border-bottom:0!important;align-content:start}
+html.stk .spm .sph dd{font-size:clamp(20px,6.2vw,28px);white-space:normal;overflow-wrap:anywhere}
+html.stk .spm .sph dd.s{font-size:15.5px;white-space:normal}
+html.stk .spm .sph dd small{font-size:13px;white-space:normal}
+html.stk .spm .sph .hd{display:none}
+html.stk .sptabs{position:sticky;bottom:60px;z-index:6;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:8px 0}
+html.stk.rm .sptabs{position:static}
+html.stk .sptabs button{flex:none;min-height:40px;padding:9px 12px;font-size:12px}
+@media (min-width:701px){html.stk .sptabs{bottom:0}html.stk .spm article{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px 32px}html.stk .spm figure{grid-column:1;grid-row:1/3;margin:0;align-self:start;width:100%}html.stk .spm .spt{grid-area:auto;grid-column:2;grid-row:1}html.stk .spm .sph{grid-area:auto;grid-column:2;grid-row:2}html.stk .spm .sph dd{font-size:28px}html.stk .spm .sph{margin-top:8px}}
 </style>
 </head>
 <body>
@@ -689,7 +718,7 @@ var MOB=matchMedia('(max-width:700px)').matches;
 
 /* 1. thanh trên cùng: nền sáng từ đầu, chỉ trong suốt trên phim con người */
 var hd=$('#hd'),ppl=$('#connguoi'),spec=$('#thongso'),lastY=0;
-function hdState(){var y=window.scrollY,h=hd.offsetHeight,r=ppl.getBoundingClientRect(),dark=r.top<=h*0.5&&r.bottom>h*0.5,q=spec.getBoundingClientRect(),inS=q.top<0&&q.bottom>innerHeight;hd.classList.toggle('solid',!dark);hd.classList.toggle('gone',!inS&&y>lastY&&y>innerHeight*0.6);lastY=y}
+function hdState(){var y=window.scrollY,h=hd.offsetHeight,r=ppl.getBoundingClientRect(),dark=r.top<=h*0.5&&r.bottom>h*0.5,q=spec.getBoundingClientRect(),inS=!document.documentElement.classList.contains('stk')&&q.top<0&&q.bottom>innerHeight;hd.classList.toggle('solid',!dark);hd.classList.toggle('gone',!inS&&y>lastY&&y>innerHeight*0.6);lastY=y}
 /* 2. trang thông số: số liệu chỉ tính từ danh sách dự án và phần giới thiệu của website hiện tại */
 function tons(p){var v=0;(p.kv||[]).forEach(function(x){var m=/^([\d.]+) tấn$/.exec(x);if(m)v=+m[1].replace(/\./g,'')});return v}
 function custs(ps){var o=[];ps.forEach(function(p){(p.kv||[]).forEach(function(x){if(!/\d/.test(x)&&o.indexOf(x)<0)o.push(x)})});return o}
@@ -709,11 +738,15 @@ spI.insertAdjacentHTML('beforeend',SP.map(function(s,i){return '<figure><img src
 spH.innerHTML=SP.map(function(s){return '<div><div class="hd">Thông số</div><dl>'+s.rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd'+(r[3]?' class="s"':'')+'>'+r[1]+(r[2]?'<small>'+r[2]+'</small>':'')+'</dd></div>'}).join('')+'</dl></div>'}).join('');
 spB.innerHTML=SP.map(function(s,i){return '<button role="tab" data-i="'+i+'"><b>'+p2(i)+'</b>'+s.lab+'</button>'}).join('');
 var tE=$$('#spT>div'),iE=$$('figure',spI),hE=$$('#spH>div'),bE=$$('button',spB);
-function setSp(i){if(i===curS)return;curS=i;[tE,iE,hE,bE].forEach(function(L){L.forEach(function(e,k){e.classList.toggle('on',k===i)})});bE.forEach(function(e,k){e.setAttribute('aria-selected',k===i)});spNn.textContent=p2(i);var b=bE[i],c=spB;if(c.scrollWidth>c.clientWidth)c.scrollTo({left:b.offsetLeft-c.clientWidth/2+b.offsetWidth/2,behavior:RM?'auto':'smooth'})}
+var STK=matchMedia('(max-width:700px),(max-height:560px)').matches,aE=[];
+if(STK){document.documentElement.classList.add('stk');var spm=document.createElement('div');spm.className='in spm';
+  spm.innerHTML=SP.map(function(s,i){return '<article><figure><span class="tk a"></span><span class="tk d"></span><img src="'+IMG(s.k)+'" alt="'+s.cap+'" '+(i?'loading="lazy" ':'')+'decoding="async" width="800" height="500"></figure><div class="spt"><div>'+tE[i].innerHTML+'</div></div><div class="sph"><div>'+hE[i].innerHTML+'</div></div></article>'}).join('');
+  var tb=$('.sptabs');tb.parentNode.insertBefore(spm,tb);aE=$$('article',spm);spT.innerHTML='';spH.innerHTML='';spI.innerHTML=''}
+function setSp(i){if(i===curS)return;curS=i;(STK?[bE]:[tE,iE,hE,bE]).forEach(function(L){L.forEach(function(e,k){e.classList.toggle('on',k===i)})});bE.forEach(function(e,k){e.setAttribute('aria-selected',k===i)});spNn.textContent=p2(i);var b=bE[i],c=spB;if(c.scrollWidth>c.clientWidth)c.scrollTo({left:b.offsetLeft-c.clientWidth/2+b.offsetWidth/2,behavior:RM?'auto':'smooth'})}
 function spP(){var r=spec.getBoundingClientRect(),t=spec.offsetHeight-innerHeight;return t>0?Math.max(0,Math.min(1,-r.top/t)):0}
-function kick(){if(RM){return}var p=spP();setSp(Math.min(NSP-1,Math.floor(p*NSP)));fBar.style.transform='scaleX('+p.toFixed(4)+')'}
-bE.forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-i'),t=spec.offsetHeight-innerHeight;window.scrollTo({top:spec.offsetTop+t*(i+0.5)/NSP,behavior:RM?'auto':'smooth'})})});
-if(RM){[tE,hE].forEach(function(L){L.forEach(function(e){e.classList.add('on')})})}else setSp(0);
+function kick(){if(STK){var m=innerHeight*0.45,k=0;aE.forEach(function(a,i){if(a.getBoundingClientRect().top<=m)k=i});setSp(k);return}if(RM){return}var p=spP();setSp(Math.min(NSP-1,Math.floor(p*NSP)));fBar.style.transform='scaleX('+p.toFixed(4)+')'}
+bE.forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-i');if(STK){window.scrollTo({top:aE[i].getBoundingClientRect().top+window.scrollY-(i?64:90),behavior:RM?'auto':'smooth'});return}var t=spec.offsetHeight-innerHeight;window.scrollTo({top:spec.offsetTop+t*(i+0.5)/NSP,behavior:RM?'auto':'smooth'})})});
+if(STK)setSp(0);else if(RM){[tE,hE].forEach(function(L){L.forEach(function(e){e.classList.add('on')})})}else setSp(0);
 
 /* 4. phim con người: chỉ chạy khi vào màn hình */
 var pv2=$('#pplV');$('#pplP').style.backgroundImage='url(media/people.webp)';

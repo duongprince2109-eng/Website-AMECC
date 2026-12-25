@@ -417,7 +417,7 @@ main{display:flex;flex-direction:column}
 .sc a:hover{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 18px 34px -22px rgba(15,46,102,.5)}
 .sc b{font-family:var(--nb);font-weight:700;font-size:26px;line-height:1.1;color:var(--red)}
 .sc span{font-weight:600;font-size:17px;line-height:1.4;color:var(--ink)}
-main>section:not(.cover) h2{font-family:var(--nb);font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:0;line-height:1.14;color:var(--blue)}
+main>section:not(.cover) h2{font-family:var(--nb);font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:0;line-height:1.26;color:var(--blue)}
 main>section.ppl h2,main>section.ct h2{color:inherit}
 html.rm .cv{height:auto;display:block}html.rm .cv .phl,html.rm .cv .sh,html.rm .cv .wh,html.rm .cv .stl,html.rm .cv .red{display:none}html.rm .cv .ln .in{display:block}html.rm .lines{width:auto}
 @media (max-width:1040px){.role .in{grid-template-columns:1fr}.lines{width:min(320px,34vw)}.story{max-width:38vw}}
@@ -435,6 +435,9 @@ html.rm .cv{height:auto;display:block}html.rm .cv .phl,html.rm .cv .sh,html.rm .
  .seg{display:flex}.seg button{flex:1;padding:12px 6px;font-size:14px;white-space:normal}
  .sc{grid-template-columns:1fr}.sc a{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px}
 }
+/* 25/12: tối ưu điện thoại */
+@media (max-width:700px){.chips button{min-height:42px}.pj select{min-height:40px;padding-top:8px;padding-bottom:8px}}
+@media (max-width:700px){.mast{font-size:12px}}
 </style>
 </head>
 <body>

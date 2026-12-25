@@ -451,6 +451,13 @@ html.rm .phs{position:static;width:auto;aspect-ratio:auto;padding:0 var(--pad) 4
 html.rm .zp{position:relative;inset:auto;opacity:1;transform:none;aspect-ratio:16/10}
 @media (max-width:1040px){.phs{width:clamp(240px,34vw,360px)}}
 @media (max-width:700px){.phs{right:14px;left:auto;bottom:auto;top:calc(44vh - 104px);width:44vw}.zp figcaption{font-size:10px;padding:4px 6px;gap:6px}.zp figcaption b{display:none}html.rm .phs{grid-template-columns:1fr 1fr}}
+/* 25/12: tối ưu điện thoại */
+@media (max-width:700px){.chips button{min-height:42px}.pj select{min-height:40px;padding-top:8px;padding-bottom:8px}}
+@media (max-width:700px){.sp h1{text-wrap:balance}.zl{font-size:12px;padding:8px 9px}.zp figcaption{font-size:11px}.phs{transition:width .9s var(--ease)}}
+@media (max-width:700px) and (min-height:760px){.phs.big{width:66vw}}
+@media (max-width:700px) and (max-height:759px){.phs{width:38vw;top:calc(40vh - 110px)}}
+@media (max-width:700px) and (max-height:700px){.phs{width:32vw;top:calc(36vh - 100px)}.zp figcaption{display:none}}
+@media (max-height:560px) and (min-width:560px){.sp h1{font-size:40px;white-space:normal}.sp h2{font-size:34px}.sp p{font-size:15px;line-height:1.5;margin-top:10px}.sp .cta{margin-top:12px}.sp .lk{margin-top:8px}.phs{width:clamp(200px,26vw,300px);bottom:44px}.pn{padding-top:84px}}
 </style>
 </head>
 <body>
@@ -790,7 +797,8 @@ function ploop(now){raf=0;if(!inView)return;drift=RM?0:Math.sin(now*0.00021)*0.0
 function pstart(){if(!raf)raf=requestAnimationFrame(ploop)}
 var PR=null,PQ=null,PRt=0;function hitR(r,bx,by,w){return r&&bx<r[2]+14&&bx+w[0]>r[0]-14&&by+w[1]>r[1]-14&&by<r[3]+14}
 function prect(){var n=performance.now();if(n-PRt<400)return PR;PRt=n;var q=phs.getBoundingClientRect(),c0=pc.getBoundingClientRect();PQ=q.width?[q.left-c0.left,q.top-c0.top,q.right-c0.left,q.bottom-c0.top]:null;var e=spE[Math.max(0,cur)];if(!e){PR=null;return PR}var r=e.getBoundingClientRect(),c=pc.getBoundingClientRect();PR=[r.left-c.left,r.top-c.top,r.right-c.left,r.bottom-c.top];return PR}
-function setStop(i){if(i===cur)return;var first=cur<0;cur=i;spE.forEach(function(e,k){e.classList.toggle('on',k===i)});zpE.forEach(function(e,k){e.classList.toggle('on',k===i)});PRt=0;ztE.forEach(function(e,k){e.classList.toggle('on',k+1===i)});zlE.forEach(function(e,k){if(k<NS-1){e.classList.toggle('on',k+1===i);e.classList.toggle('dim',i>0&&k+1!==i)}});goCam(i,first)}
+window.READY=true;
+function setStop(i){if(i===cur)return;var first=cur<0;cur=i;spE.forEach(function(e,k){e.classList.toggle('on',k===i)});zpE.forEach(function(e,k){e.classList.toggle('on',k===i)});PRt=0;phs.classList.toggle('big',i>0);ztE.forEach(function(e,k){e.classList.toggle('on',k+1===i)});zlE.forEach(function(e,k){if(k<NS-1){e.classList.toggle('on',k+1===i);e.classList.toggle('dim',i>0&&k+1!==i)}});goCam(i,first)}
 function plantP(){var r=plant.getBoundingClientRect(),t=r.height-innerHeight;return t>0?Math.max(0,Math.min(1,-r.top/t)):0}
 function kick(){var p=plantP();setStop(Math.min(NS-1,Math.floor(p*NS)));fBar.style.transform='scaleX('+p.toFixed(4)+')'}
 function goStop(i){var t=plant.offsetHeight-innerHeight;window.scrollTo({top:plant.offsetTop+t*((i+0.45)/NS),behavior:RM?'auto':'smooth'})}
